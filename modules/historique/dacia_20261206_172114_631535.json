@@ -1,0 +1,210 @@
+[
+  {
+    "url": "https://www.dacia.ma/notre-gamme/sandero-citadine/prix-version.html?gradeCode=ENS_MDL2P1SERIELIM2",
+    "requested_at_utc": "2026-12-06T17:21:03.250309+00:00",
+    "model": "NOUVELLE SANDERO",
+    "model_code": "BI1",
+    "grade": "ENS_MDL2P1SERIELIM2",
+    "offers": [
+      {
+        "engine": "dCi 95",
+        "fuel": "Diesel",
+        "gearbox": "BVM5",
+        "power_kw": 70,
+        "power_ch": 95,
+        "amount_minor": 15300000,
+        "currency": "MAD",
+        "original_amount": "153.000,00",
+        "source_label": "Prix à partir de",
+        "trim": "Streetway essential",
+        "manufacturer_version_code": "VEC083_MARO",
+        "tax_status": "unknown",
+        "tax_evidence": null,
+        "registration_status": "unknown",
+        "delivery_status": "unknown"
+      },
+      {
+        "engine": "TCe 100",
+        "fuel": "Essence",
+        "gearbox": "BVM5",
+        "power_kw": 74,
+        "power_ch": 100,
+        "amount_minor": 13300000,
+        "currency": "MAD",
+        "original_amount": "133.000,00",
+        "source_label": "Prix à partir de",
+        "trim": "Streetway essential",
+        "manufacturer_version_code": "VEC084_MARO",
+        "tax_status": "included",
+        "tax_evidence": "TTC on matching price without options",
+        "registration_status": "unknown",
+        "delivery_status": "unknown"
+      },
+      {
+        "engine": "TCe 100 CVT",
+        "fuel": "Essence",
+        "gearbox": "Automatique CVT",
+        "power_kw": 74,
+        "power_ch": 100,
+        "amount_minor": 14700000,
+        "currency": "MAD",
+        "original_amount": "147.000,00",
+        "source_label": "Prix à partir de",
+        "trim": "Streetway essential",
+        "manufacturer_version_code": "VEC085_MARO",
+        "tax_status": "unknown",
+        "tax_evidence": null,
+        "registration_status": "unknown",
+        "delivery_status": "unknown"
+      }
+    ]
+  },
+  {
+    "url": "https://www.dacia.ma/notre-gamme/sandero-citadine/prix-version.html?gradeCode=ENS_MDL2P1SERIESPE1",
+    "requested_at_utc": "2026-12-06T17:21:05.264852+00:00",
+    "model": "NOUVELLE SANDERO",
+    "model_code": "BI1",
+    "grade": "ENS_MDL2P1SERIESPE1",
+    "offers": [
+      {
+        "engine": "dCi 95",
+        "fuel": "Diesel",
+        "gearbox": "BVM5",
+        "power_kw": 70,
+        "power_ch": 95,
+        "amount_minor": 17400000,
+        "currency": "MAD",
+        "original_amount": "174.000,00",
+        "source_label": "Prix à partir de",
+        "trim": "Streetway journey",
+        "manufacturer_version_code": "VEC102_MARO",
+        "tax_status": "included",
+        "tax_evidence": "TTC on matching price without options",
+        "registration_status": "unknown",
+        "delivery_status": "unknown"
+      }
+    ]
+  },
+  {
+    "url": "https://www.dacia.ma/notre-gamme/logan-berline/prix-version.html?gradeCode=ENS_MDL2P1SERIELIM2",
+    "requested_at_utc": "2026-12-06T17:21:06.714626+00:00",
+    "model": "Logan phase 2",
+    "model_code": "LI1",
+    "grade": "ENS_MDL2P1SERIELIM2",
+    "offers": [
+      {
+        "engine": "dCi 95",
+        "fuel": "Diesel",
+        "gearbox": "BVM5",
+        "power_kw": null,
+        "power_ch": null,
+        "amount_minor": 15750000,
+        "currency": "MAD",
+        "original_amount": "157.500,00",
+        "source_label": "Prix à partir de",
+        "trim": "essential",
+        "manufacturer_version_code": "VEC041_MARO",
+        "tax_status": "unknown",
+        "tax_evidence": null,
+        "registration_status": "unknown",
+        "delivery_status": "unknown"
+      },
+      {
+        "engine": "TCe 100",
+        "fuel": "Essence",
+        "gearbox": "BVM5",
+        "power_kw": null,
+        "power_ch": null,
+        "amount_minor": 14050000,
+        "currency": "MAD",
+        "original_amount": "140.500,00",
+        "source_label": "Prix à partir de",
+        "trim": "essential",
+        "manufacturer_version_code": "VEC043_MARO",
+        "tax_status": "included",
+        "tax_evidence": "TTC on matching price without options",
+        "registration_status": "unknown",
+        "delivery_status": "unknown"
+      },
+      {
+        "engine": "TCe 100 CVT",
+        "fuel": "Essence",
+        "gearbox": "Automatique CVT",
+        "power_kw": null,
+        "power_ch": null,
+        "amount_minor": 15450000,
+        "currency": "MAD",
+        "original_amount": "154.500,00",
+        "source_label": "Prix à partir de",
+        "trim": "essential",
+        "manufacturer_version_code": "VEC045_MARO",
+        "tax_status": "unknown",
+        "tax_evidence": null,
+        "registration_status": "unknown",
+        "delivery_status": "unknown"
+      }
+    ]
+  },
+  {
+    "url": "https://www.dacia.ma/notre-gamme/logan-berline/prix-version.html?gradeCode=ENS_MDL2P1SERIELIM3",
+    "requested_at_utc": "2026-12-06T17:21:08.148242+00:00",
+    "model": "Logan phase 2",
+    "model_code": "LI1",
+    "grade": "ENS_MDL2P1SERIELIM3",
+    "offers": [
+      {
+        "engine": "dCi 95",
+        "fuel": "Diesel",
+        "gearbox": "BVM5",
+        "power_kw": null,
+        "power_ch": null,
+        "amount_minor": 16850000,
+        "currency": "MAD",
+        "original_amount": "168.500,00",
+        "source_label": "Prix à partir de",
+        "trim": "expression",
+        "manufacturer_version_code": "VEC046_MARO",
+        "tax_status": "included",
+        "tax_evidence": "TTC on matching price without options",
+        "registration_status": "unknown",
+        "delivery_status": "unknown"
+      }
+    ]
+  },
+  {
+    "url": "https://www.dacia.ma/notre-gamme/logan-berline/prix-version.html?gradeCode=ENS_MDL2P1SERIELIM1",
+    "requested_at_utc": "2026-12-06T17:21:09.604543+00:00",
+    "model": "Logan phase 2",
+    "model_code": "LI1",
+    "grade": "ENS_MDL2P1SERIELIM1",
+    "offers": [
+      {
+        "engine": "dCi 95",
+        "fuel": "Diesel",
+        "gearbox": "BVM5",
+        "power_kw": null,
+        "power_ch": null,
+        "amount_minor": 17800000,
+        "currency": "MAD",
+        "original_amount": "178.000,00",
+        "source_label": "Prix à partir de",
+        "trim": "journey",
+        "manufacturer_version_code": "VEC051_MARO",
+        "tax_status": "included",
+        "tax_evidence": "TTC on matching price without options",
+        "registration_status": "unknown",
+        "delivery_status": "unknown"
+      }
+    ]
+  },
+  {
+    "url": "https://www.dacia.ma/notre-gamme/sandero-stepway-crossover/prix-version.html",
+    "requested_at_utc": "2026-12-06T17:21:11.006144+00:00",
+    "error": "No complete Dacia engine cards found"
+  },
+  {
+    "url": "https://www.dacia.ma/notre-gamme/sandero-stepway-crossover/prix-version.html?gradeCode=ENS_MDL2P1NIVEQPT2",
+    "requested_at_utc": "2026-12-06T17:21:13.109773+00:00",
+    "error": "No complete Dacia engine cards found"
+  }
+]

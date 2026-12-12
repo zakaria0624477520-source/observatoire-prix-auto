@@ -1,0 +1,31 @@
+<section id="priceHistory" hidden><div class="eyebrow">MAROC · PRIX EN MAD</div><h1>Historique des prix</h1>
+<div class="filters"><label>Version <select id="historyVersion"></select></label></div>
+<p id="historySummary" aria-live="polite"></p><div class="panel scroll" style="margin:15px 0"><table><thead><tr><th>Date du relevé</th><th>Période du tarif publié</th><th>Nature du prix</th><th>Montant (MAD)</th><th>Taxes</th><th>Immatriculation</th><th>Livraison</th><th>Source</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
+<script>
+(()=>{
+ const rows=__ROWS__,view=document.querySelector('#priceHistory'),sel=document.querySelector('#historyVersion');
+ document.querySelector('main').insertBefore(view,document.querySelector('footer'));
+ const nav=document.querySelector('nav'),btn=document.createElement('button');btn.textContent='Historique';btn.setAttribute('aria-pressed','false');
+ for(const b of nav.children)b.addEventListener('click',()=>{view.hidden=true;btn.setAttribute('aria-pressed','false')});
+ nav.append(btn);
+ for(const name of [...new Set(rows.map(r=>r.version))])sel.add(new Option(name,name));
+ const labels={included:'Incluses',excluded:'Exclue',unknown:'Inconnu'};
+ function render(){
+  const data=rows.filter(r=>r.version===sel.value);
+  const body=document.querySelector('#historyRows');body.replaceChildren();
+  for(const r of data){
+   const tr=body.insertRow();
+   for(const v of [r.date_releve,r.periode_tarif||'—',r.type_prix,Number(r.montant_mad).toLocaleString('fr-FR'),labels[r.taxes],labels[r.immatriculation],labels[r.livraison]])tr.insertCell().textContent=v;
+   const link=document.createElement('a');link.textContent=r.source;link.href=r.url;link.target='_blank';link.rel='noopener noreferrer';tr.insertCell().append(link)
+  }
+  let summary='Chaque ligne conserve la date du relevé et la nature du prix publié.';
+  if(data.length>=2&&data.every(r=>r.source==='Dacia Maroc')){
+   const delta=Number(data.at(-1).montant_mad)-Number(data[0].montant_mad);
+   summary=data.every(r=>r.montant_mad===data[0].montant_mad)?'Même prix de départ à chaque date observée. Les jours intermédiaires restent sans relevé.':'Écart entre le premier et le dernier prix de départ observés · '+delta.toLocaleString('fr-FR')+' MAD.';
+  }else if(data.some(r=>r.type_prix==='Promotion'))summary='Les promotions et les tarifs publics ont des conditions distinctes. La période de la brochure figure dans sa propre colonne.';
+  document.querySelector('#historySummary').textContent=summary
+ }
+ sel.value='Geely Cityray · Confort';sel.onchange=render;
+ btn.onclick=()=>{for(const id of ['intl','catalog','dealerView'])document.getElementById(id).hidden=true;view.hidden=false;for(const b of nav.children)b.setAttribute('aria-pressed',String(b===btn));render()}
+})();
+</script>

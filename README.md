@@ -1,10 +1,11 @@
 # Observatoire et comparateur intelligent des prix des voitures neuves
 
+[Ouvrir l’application sur GitHub Pages](https://zakaria0624477520-source.github.io/observatoire-prix-auto/)
+
 **EHTP · 2e année GIS · Bensaid Zakaria et Bouziane Youness**
 
 Pour comparer le prix d’une voiture au Maroc, en France et en Espagne, ouvrir [index.html](index.html) dans un navigateur après extraction. Les six vues fonctionnent hors ligne. Les liens vers les sources nécessitent une connexion.
 
-![Comparaison de la Renault Austral Techno dans trois pays](docs/comparaison.jpg)
 
 ## Comparaison internationale · 34 versions
 
@@ -24,7 +25,7 @@ Le lot initial couvre les Dacia Sandero et Bigster ainsi que les Renault Austral
 |---|---|
 | [Collecte](collecte/) | Scripts Python pour les portails Moteur.ma et Wandaloo |
 | [Comparateur](modules/comparateur/) | 2 111 fiches de portails dans SQLite, 165 rapprochements candidats et relevés internationaux en CSV |
-| [Réseau](modules/reseau/) | Sources Toyota, Geely, BYD et Porsche, fond de carte et bibliothèque Leaflet |
+| [Réseau](modules/reseau/) | 100 fiches, 17 marques, fond de carte et bibliothèque Leaflet |
 | [Historique](modules/historique/) | 47 observations pour 14 versions |
 | [Données du modèle](modelisation/enrichi.csv) | 835 fiches marocaines, caractéristiques, URL et empreintes des captures |
 | [Partition](modelisation/partition.csv) | 642 lignes de développement et 193 lignes réservées, regroupées par famille |
@@ -64,6 +65,6 @@ La carte des concessions affiche 100 fiches pour 17 marques, dont 44 géolocalis
 
 ## Carte interactive des concessions
 
-Le fond géographique Natural Earth à 1:50 millions est intégré au fichier HTML. Il sert à la vue régionale. Le bouton Plan de rues charge les tuiles OpenStreetMap à la demande avec une connexion Internet. En cas d’échec, la carte reprend le fond intégré.
+Le fond géographique Natural Earth à 1:50 millions est intégré au fichier HTML. Il sert à la vue régionale. Le fond Satellite inclut la mosaïque NASA Blue Marble de février 2004 et utilise Esri pour les détails en ligne. Le choix Plan de rues charge les tuiles OpenStreetMap à la demande avec une connexion Internet. En cas d’échec, la carte reprend le fond intégré.
 
 Le regroupement dépend du zoom et de la taille de l’écran. Chaque nombre correspond à des fiches proches à l’écran. Les libellés des groupes indiquent au maximum deux villes. Pour compter les fiches d’une commune, utiliser le filtre de ville. Les fiches de statut ville restent rattachées à un repère indicatif, sans coordonnées de concession dans le CSV.

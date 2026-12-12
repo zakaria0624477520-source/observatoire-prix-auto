@@ -1,0 +1,20 @@
+<section id="estimation" hidden>
+<style>#estimation .cols28{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:14px 0}#estimation summary{cursor:pointer;padding:8px 0}#form28{min-width:0}#out28{display:block;color:#126555;font-weight:bold;font-size:1.2rem;padding:12px 0}</style>
+<div class="eyebrow">MAROC · CATBOOST · 28 VARIABLES</div>
+<h1>Estimation du prix showroom</h1>
+<p>Choisissez une fiche du 8 décembre 2026 puis ajustez ses caractéristiques. Les options avancées conservent les valeurs de la fiche choisie. Le résultat peut inclure des véhicules vus à l’entraînement.</p>
+<form class="panel detail" id="form28">
+<label>Rechercher parmi les 835 fiches
+<input id="search28" type="search" placeholder="Ex. Austral, Yaris, Logan…" style="width:100%;margin:6px 0"></label>
+<small id="matches28" aria-live="polite"></small>
+<label>Fiche de départ<select style="display:block;width:100%;max-width:100%;margin:8px 0;padding:10px" id="preset28"><option value="" disabled>Configuration personnalisée</option></select></label>
+<div class="cols28" id="main28"></div>
+<details><summary>Dimensions et motorisation</summary><div class="cols28" id="tech28"></div></details>
+<details><summary>Équipements et confort</summary><div class="cols28" id="eq28"></div></details>
+<button type="submit" style="background:#12383d;color:white;margin-top:12px">Estimer le prix</button>
+<output id="out28" aria-live="polite"></output>
+<small>Prix indicatif showroom, hors validation du tarif catalogue. Une combinaison inédite ou incomplète peut produire une estimation peu fiable.</small>
+</form>
+<div class="panel detail"><b>Erreur absolue moyenne en validation croisée · 104 681 MAD</b>
+<p>Pour les 93 véhicules à partir de 1 million de MAD, l’erreur moyenne atteint 316 317 MAD. Ces moyennes ne sont pas des intervalles de confiance.</p>
+<small>Principaux facteurs par hausse de l’erreur après permutation · marque (+29 280 MAD), empattement (+25 971 MAD), poids à vide (+21 592 MAD).</small></div>

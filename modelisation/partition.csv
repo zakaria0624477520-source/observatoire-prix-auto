@@ -1,0 +1,836 @@
+source_id,family,split,cv_fold
+1168,volvo/xc90,train,4
+1289,toyota/land cruiser,train,2
+1336,maserati/levante,holdout,-1
+1373,fiat/600,train,4
+1393,land rover/range rover velar,train,4
+1417,bentley/continental,holdout,-1
+1553,bmw/x2,train,2
+1554,bmw/x2,train,2
+1555,bmw/x2,train,2
+1594,toyota/fortuner,holdout,-1
+1717,skoda/fabia,train,1
+1955,peugeot/208,holdout,-1
+200,maserati/ghibli,holdout,-1
+2078,bmw/z4,train,4
+2079,bmw/z4,train,4
+2106,mercedes benz/classe cla,train,1
+2175,mercedes benz/classe cla,train,1
+2219,toyota/corolla,train,3
+2266,land rover/defender,holdout,-1
+2355,skoda/kamiq,train,1
+2379,volvo/xc60,train,1
+2393,kia/seltos,train,2
+2398,renault/clio,holdout,-1
+2433,nissan/juke,train,2
+2531,hyundai/sonata,train,3
+2543,renault/megane,train,0
+2546,renault/megane,train,0
+2582,peugeot/3008,train,0
+2593,mercedes benz/classe g,train,3
+2653,bmw/serie 4,holdout,-1
+2654,bmw/serie 4,holdout,-1
+2668,mercedes benz/classe e,train,4
+2669,mercedes benz/classe e,train,4
+2670,mercedes benz/classe e,train,4
+2671,mercedes benz/classe glc,train,2
+2691,volvo/s90,train,2
+2696,volvo/xc40,train,2
+2746,seres/5,train,3
+2747,seres/5,train,3
+2748,seres/3,train,2
+2749,kia/sorento,holdout,-1
+2769,citroen/ami,train,0
+2780,hyundai/sonata,train,3
+2805,hyundai/kona,train,0
+2827,land rover/range rover,train,0
+2828,land rover/range rover,train,0
+2829,land rover/range rover,train,0
+2839,land rover/defender,holdout,-1
+2840,land rover/defender,holdout,-1
+2841,land rover/defender,holdout,-1
+2842,land rover/defender,holdout,-1
+2843,land rover/defender,holdout,-1
+2844,land rover/defender,holdout,-1
+2845,land rover/defender,holdout,-1
+2846,land rover/defender,holdout,-1
+2847,land rover/defender,holdout,-1
+2855,jaguar/f pace,holdout,-1
+2865,bmw/x4,train,2
+2866,bmw/x4,train,2
+2867,bmw/serie 4,holdout,-1
+2868,bmw/serie 4,holdout,-1
+2869,bmw/serie 4,holdout,-1
+2887,porsche/panamera,holdout,-1
+2889,mercedes benz/classe c,train,2
+2890,mercedes benz/classe c,train,2
+2891,mercedes benz/classe c,train,2
+2897,mercedes benz/classe c,train,2
+2898,porsche/taycan,train,4
+2902,porsche/taycan,train,4
+2903,porsche/taycan,train,4
+2904,porsche/taycan,train,4
+2913,mercedes benz/classe cla,train,1
+2918,skoda/octavia,holdout,-1
+2919,skoda/octavia,holdout,-1
+2945,hyundai/tucson,train,0
+2946,hyundai/tucson,train,0
+2947,hyundai/tucson,train,0
+2950,alfa romeo/giulia,train,1
+2952,alfa romeo/stelvio,train,3
+2953,alfa romeo/stelvio,train,3
+2985,suzuki/jimny,train,0
+2986,suzuki/jimny,train,0
+3001,kia/sonet,train,1
+3003,kia/sonet,train,1
+3004,kia/sonet,train,1
+3009,toyota/yaris,holdout,-1
+3010,chery/tiggo 2 pro,train,4
+3032,bmw/serie 3,train,2
+3033,bmw/serie 3,train,2
+3035,bmw/serie 3,train,2
+3048,bmw/x5,train,3
+3052,bmw/x5,train,3
+3054,alfa romeo/tonale,train,4
+3060,peugeot/308,train,3
+3061,lexus/ls,train,0
+3062,lexus/nx,train,1
+3073,bmw/serie 5,train,0
+3075,bmw/serie 5,train,0
+3110,chery/tiggo 4,holdout,-1
+3143,hyundai/ioniq,train,3
+3144,hyundai/ioniq,train,3
+3157,skoda/kodiaq,train,1
+3158,skoda/kodiaq,train,1
+3159,skoda/kodiaq,train,1
+3160,skoda/superb,train,3
+3162,skoda/superb,train,3
+3163,skoda/superb,train,3
+3164,skoda/karoq,holdout,-1
+3182,kia/sorento,holdout,-1
+3229,audi/a8,train,3
+3280,cupra/formentor,train,1
+3284,cupra/formentor,train,1
+3285,cupra/formentor,train,1
+3298,kia/seltos,train,2
+3408,opel/corsa,train,3
+3432,land rover/range rover sport,train,1
+3433,land rover/range rover sport,train,1
+3436,land rover/range rover sport,train,1
+3437,land rover/range rover sport,train,1
+3438,land rover/range rover sport,train,1
+3439,land rover/range rover sport,train,1
+3453,seat/tarraco,train,2
+3470,mg/mg5,train,2
+3473,ds/7,train,1
+3474,ds/7,train,1
+3475,ds/7,train,1
+3495,volvo/xc40,train,2
+3503,volvo/xc60,train,1
+3507,volvo/xc90,train,4
+3509,volvo/xc90,train,4
+3527,lexus/rx 350h,train,0
+3528,lexus/rx 350h,train,0
+3529,lexus/rx 350h,train,0
+3536,renault/arkana,train,0
+3544,citroen/ami,train,0
+3561,kia/ev6,train,2
+3568,geely/geometry c,holdout,-1
+3569,geely/cityray,train,2
+3573,toyota/corolla,train,3
+3585,toyota/fortuner,holdout,-1
+3593,honda/cr v,train,4
+3597,geely/gx3 pro,train,3
+3601,neo motors/bvm,train,3
+3602,skoda/scala,train,3
+3611,byd/seal,holdout,-1
+3614,byd/han,train,2
+3616,byd/atto 3,train,2
+3617,byd/atto 3,train,2
+3623,kia/picanto,train,0
+3624,kia/picanto,train,0
+3655,peugeot/208,holdout,-1
+3656,peugeot/208,holdout,-1
+3659,peugeot/208,holdout,-1
+3660,peugeot/508,train,4
+3663,renault/clio,holdout,-1
+3664,renault/clio,holdout,-1
+3665,renault/clio,holdout,-1
+3667,renault/clio,holdout,-1
+3670,kia/ev6,train,2
+3671,kia/ev6,train,2
+3678,kia/ev9,train,3
+3685,hyundai/kona,train,0
+3688,opel/rocks e,train,0
+3690,hyundai/sonata,train,3
+3691,cupra/formentor,train,1
+3696,gwm/wey 05,holdout,-1
+3697,gwm/tank 300,train,2
+3700,citroen/berlingo,train,3
+3701,citroen/berlingo,train,3
+3702,citroen/berlingo,train,3
+3705,gwm/tank 500,holdout,-1
+3706,gwm/haval jolion,train,4
+3707,gwm/haval jolion,train,4
+3708,gwm/haval h6,train,0
+3709,gwm/haval h6,train,0
+3716,jeep/avenger,train,3
+3722,seat/leon,train,3
+3723,honda/accord,train,0
+3724,skoda/scala,train,3
+3727,skoda/kamiq,train,1
+3728,kia/ev5,train,2
+3729,ford/kuga,train,0
+3730,ford/kuga,train,0
+3733,audi/a1,train,4
+3734,audi/a1,train,4
+3736,jaecoo/j7,train,3
+3737,audi/a6,train,0
+3739,audi/a6,train,0
+3740,audi/a6,train,0
+3742,audi/a7,holdout,-1
+3748,chery/tiggo 7 pro,train,4
+3755,maserati/grecale,train,2
+3756,maserati/grecale,train,2
+3757,maserati/grecale,train,2
+3758,maserati/ghibli,holdout,-1
+3766,maserati/granturismo,train,3
+3772,changan/alsvin,train,1
+3773,changan/cs35,train,2
+3774,changan/cs55,train,1
+3775,changan/uni k,holdout,-1
+3776,changan/alsvin,train,1
+3779,changan/cs35,train,2
+3780,changan/cs35,train,2
+3782,changan/cs55,train,1
+3783,changan/cs55,train,1
+3785,hyundai/elantra,train,0
+3786,hyundai/elantra,train,0
+3787,hyundai/elantra,train,0
+3789,hyundai/creta,holdout,-1
+3790,hyundai/creta,holdout,-1
+3795,volkswagen/golf 8,train,1
+3796,volkswagen/golf 8,train,1
+3797,volkswagen/golf 8,train,1
+3798,volkswagen/golf 8,train,1
+3799,volkswagen/tiguan,train,3
+380,bmw/x1,holdout,-1
+3800,volkswagen/tiguan,train,3
+3801,volkswagen/tiguan,train,3
+3802,volkswagen/tiguan,train,3
+3803,volkswagen/touareg,train,0
+3804,volkswagen/touareg,train,0
+3805,volkswagen/touareg,train,0
+382,bmw/x1,holdout,-1
+3823,peugeot/3008,train,0
+3826,audi/a3,holdout,-1
+3827,audi/a3,holdout,-1
+3828,audi/a3,holdout,-1
+3829,audi/a3,holdout,-1
+383,bmw/x1,holdout,-1
+3831,audi/a3,holdout,-1
+3832,audi/a3,holdout,-1
+3834,audi/a3,holdout,-1
+3836,peugeot/208,holdout,-1
+3842,seat/leon,train,3
+3844,renault/kardian,train,0
+3845,renault/kardian,train,0
+3846,renault/kardian,train,0
+3847,renault/kardian,train,0
+3848,renault/kardian,train,0
+3849,alfa romeo/junior,train,1
+3850,alfa romeo/junior,train,1
+3851,alfa romeo/junior,train,1
+3853,land rover/range rover sport,train,1
+3857,jeep/avenger,train,3
+3858,jeep/avenger,train,3
+3859,cupra/leon,train,1
+3860,cupra/leon,train,1
+3864,byd/seal,holdout,-1
+3867,toyota/land cruiser,train,2
+3868,toyota/land cruiser,train,2
+3869,volvo/ex30,train,1
+3871,volvo/ex30,train,1
+3872,volvo/ex30,train,1
+3875,bmw/serie 1,train,0
+3877,bmw/serie 1,train,0
+3878,bmw/serie 1,train,0
+3879,citroen/berlingo,train,3
+3882,geely/cityray,train,2
+3896,fiat/600,train,4
+3897,fiat/600,train,4
+3898,hyundai/santa fe,train,0
+3899,hyundai/santa fe,train,0
+3900,hyundai/santa fe,train,0
+3903,ds/7,train,1
+3904,ds/7,train,1
+3905,ds/7,train,1
+3906,ds/7,train,1
+3908,bmw/serie 2,train,3
+3909,bmw/serie 2,train,3
+3910,bmw/serie 2,train,3
+3919,fiat/600,train,4
+3920,byd/seal u,train,3
+3921,byd/seal u,train,3
+3922,byd/seagull,holdout,-1
+3926,hyundai/ioniq,train,3
+3927,hyundai/ioniq,train,3
+3928,hyundai/ioniq,train,3
+3929,hyundai/ioniq,train,3
+3931,geely/emgrand,train,3
+3932,geely/emgrand,train,3
+3933,audi/a6,train,0
+3938,toyota/corolla,train,3
+3941,toyota/yaris,holdout,-1
+3942,toyota/yaris,holdout,-1
+3943,toyota/yaris,holdout,-1
+3947,audi/q7,train,1
+3948,audi/q7,train,1
+3950,opel/grandland,train,2
+3952,opel/grandland,train,2
+3953,opel/grandland,train,2
+3961,audi/q8,train,0
+3963,audi/q8,train,0
+3966,audi/q8,train,0
+3967,alpine/a110,train,1
+3968,mercedes benz/eqe,train,4
+3969,mercedes benz/eqe,train,4
+3970,alpine/a110,train,1
+3971,alpine/a110,train,1
+3972,fiat/topolino,train,2
+3973,fiat/topolino,train,2
+3976,dfsk/e5,train,3
+3977,zeekr/x,train,0
+3978,zeekr/001,holdout,-1
+3979,dfsk/e5,train,3
+3980,hyundai/tucson,train,0
+3984,audi/q6,train,2
+3985,mg/mg3,train,0
+3986,mg/mg3,train,0
+3987,mg/mg3,train,0
+3994,citroen/c4,train,3
+3995,citroen/c4,train,3
+3996,citroen/c4,train,3
+3997,citroen/c4,train,3
+3998,citroen/c4,train,3
+3999,citroen/c4,train,3
+4000,baic/x35,holdout,-1
+4001,baic/x35,holdout,-1
+4002,baic/x35,holdout,-1
+4003,baic/x55,train,0
+4004,baic/x55,train,0
+4005,baic/x55,train,0
+4006,baic/x7,holdout,-1
+4007,baic/x7,holdout,-1
+4008,baic/x7,holdout,-1
+4009,baic/u5 plus,train,4
+4010,baic/u5 plus,train,4
+4011,baic/u5 plus,train,4
+4016,cupra/terramar,train,4
+4017,honda/hr v,train,0
+4045,bmw/x3,train,4
+4046,bmw/x3,train,4
+4047,bmw/x3,train,4
+4048,cupra/terramar,train,4
+4055,suzuki/swift,train,3
+4056,seat/tarraco,train,2
+4057,peugeot/208,holdout,-1
+4061,cupra/leon,train,1
+4062,cupra/leon,train,1
+4063,omoda/3,train,1
+4064,omoda/e5,train,4
+4065,peugeot/408,holdout,-1
+4066,peugeot/408,holdout,-1
+4069,bmw/serie 7,train,1
+4072,bmw/serie 7,train,1
+4073,bmw/serie 7,train,1
+4074,bmw/serie 7,train,1
+4075,peugeot/5008,train,1
+4076,toyota/corolla,train,3
+4079,bmw/xm,train,1
+4085,leapmotor/t03,train,3
+4086,land rover/range rover velar,train,4
+4087,land rover/range rover velar,train,4
+4088,land rover/range rover velar,train,4
+4089,land rover/range rover velar,train,4
+4090,land rover/range rover velar,train,4
+4091,land rover/range rover velar,train,4
+4092,land rover/range rover velar,train,4
+4101,land rover/defender,holdout,-1
+4102,land rover/defender,holdout,-1
+4103,land rover/defender,holdout,-1
+4104,land rover/defender,holdout,-1
+4105,land rover/defender,holdout,-1
+4106,land rover/defender,holdout,-1
+4107,land rover/defender,holdout,-1
+4108,land rover/range rover,train,0
+4109,land rover/range rover sport,train,1
+4110,land rover/range rover sport,train,1
+4111,land rover/range rover sport,train,1
+4112,land rover/range rover sport,train,1
+4113,land rover/range rover sport,train,1
+4114,honda/jazz,train,1
+4126,hyundai/tucson,train,0
+4127,hyundai/tucson,train,0
+4128,hyundai/tucson,train,0
+4129,hyundai/tucson,train,0
+4132,audi/a5,train,4
+4133,audi/a5,train,4
+4134,audi/a5,train,4
+4135,jeep/wrangler,train,2
+4136,jeep/wrangler,train,2
+4138,soueast/s09,train,0
+4139,soueast/s07,train,4
+4140,soueast/s06,holdout,-1
+4141,soueast/s06,holdout,-1
+4142,soueast/s07,train,4
+4152,bmw/serie 7,train,1
+4157,bmw/x6,train,2
+4158,bmw/x6,train,2
+4162,mg/zs,train,1
+4163,mg/zs,train,1
+4164,dongfeng/shine,holdout,-1
+4165,dongfeng/shine,holdout,-1
+4166,dongfeng/mage,train,3
+4167,dongfeng/mage,train,3
+4169,dongfeng/huge,holdout,-1
+4170,dongfeng/box,train,0
+4171,dongfeng/shine max,train,1
+4179,mercedes benz/classe e,train,4
+4180,mercedes benz/classe e,train,4
+4181,mercedes benz/classe e,train,4
+4182,porsche/911,train,2
+4183,porsche/911,train,2
+4184,porsche/911,train,2
+4185,porsche/911,train,2
+4186,porsche/911,train,2
+4187,porsche/911,train,2
+4188,porsche/911,train,2
+4189,porsche/911,train,2
+4191,porsche/panamera,holdout,-1
+4192,porsche/panamera,holdout,-1
+4193,porsche/panamera,holdout,-1
+4194,porsche/macan,holdout,-1
+4195,porsche/macan,holdout,-1
+4196,porsche/macan,holdout,-1
+4197,porsche/macan,holdout,-1
+4198,porsche/macan,holdout,-1
+4200,porsche/macan,holdout,-1
+4207,mahindra/kuv 100,train,0
+4208,mahindra/kuv 100,train,0
+4212,mercedes benz/cle,train,3
+4213,mercedes benz/cle,train,3
+4214,mercedes benz/cle,train,3
+4215,mercedes benz/cle,train,3
+4216,mercedes benz/cle,train,3
+4217,mercedes benz/cle,train,3
+4218,mercedes benz/cle,train,3
+4219,mercedes benz/cle,train,3
+4220,mercedes benz/classe s,train,2
+4221,mercedes benz/classe s,train,2
+4222,mercedes benz/classe s,train,2
+4223,mercedes benz/classe s,train,2
+4224,mercedes benz/classe s,train,2
+4226,mercedes benz/classe s,train,2
+4227,audi/a5,train,4
+4230,audi/q8,train,0
+4238,mercedes benz/eqe,train,4
+4239,mercedes benz/eqe,train,4
+4241,mercedes benz/eqe,train,4
+4244,mercedes benz/eqa,train,0
+4245,mercedes benz/eqa,train,0
+4246,mercedes benz/eqb,train,3
+4247,mercedes benz/eqb,train,3
+4248,bmw/serie 5,train,0
+4249,mercedes benz/eqs,holdout,-1
+4250,mercedes benz/eqs,holdout,-1
+4251,bmw/serie 5,train,0
+4254,bmw/serie 5,train,0
+4257,mercedes benz/eqs,holdout,-1
+4258,mercedes benz/eqs,holdout,-1
+4260,mercedes benz/classe glc,train,2
+4261,mercedes benz/classe glc,train,2
+4262,mercedes benz/classe glc,train,2
+4263,mercedes benz/classe glc,train,2
+4264,mercedes benz/classe glc,train,2
+4265,mercedes benz/classe glc,train,2
+4266,mercedes benz/classe glc,train,2
+4267,mercedes benz/classe glc,train,2
+4268,mercedes benz/classe glc,train,2
+4273,chery/tiggo 4,holdout,-1
+4274,chery/tiggo 4,holdout,-1
+4275,mercedes benz/classe gle,train,4
+4276,mercedes benz/classe gle,train,4
+4277,mercedes benz/classe gle,train,4
+4278,mercedes benz/classe gle,train,4
+4279,mercedes benz/classe gle,train,4
+4280,mercedes benz/classe gle,train,4
+4281,mercedes benz/classe gle,train,4
+4282,mercedes benz/classe gle,train,4
+4283,chery/tiggo 4,holdout,-1
+4284,chery/tiggo 4,holdout,-1
+4285,chery/tiggo 7 pro,train,4
+4286,chery/tiggo 8 pro,train,3
+4287,dacia/spring,train,1
+4291,lexus/ux,train,2
+4292,lexus/ux,train,2
+4293,kia/picanto,train,0
+4294,kia/sportage,holdout,-1
+4295,kia/sportage,holdout,-1
+4296,kia/sportage,holdout,-1
+4297,kia/sportage,holdout,-1
+4298,kia/sportage,holdout,-1
+4299,kia/sportage,holdout,-1
+4300,kia/sportage,holdout,-1
+4301,opel/frontera,train,1
+4302,opel/frontera,train,1
+4305,mg/cyberster,train,1
+4306,kia/ev3,holdout,-1
+4307,kia/ev3,holdout,-1
+4308,kia/ev3,holdout,-1
+4309,kia/pv5 passenger,train,1
+4310,opel/frontera,train,1
+4312,jetour/t2,holdout,-1
+4313,jaecoo/j7,train,3
+4314,jaecoo/j7,train,3
+4315,deepal/s05,train,4
+4316,deepal/s07,holdout,-1
+4322,lynk co/08,train,4
+4325,jac/e30x,train,2
+4327,geely/ex5,train,2
+4328,ford/territory,train,4
+4330,volkswagen/t cross,train,2
+4336,opel/corsa,train,3
+4337,leapmotor/c10,train,4
+4338,cupra/terramar,train,4
+4339,cupra/terramar,train,4
+4342,audi/a3,holdout,-1
+4343,soueast/s06,holdout,-1
+4344,soueast/s06,holdout,-1
+4347,volkswagen/caddy,train,0
+4349,volkswagen/t cross,train,2
+4354,peugeot/3008,train,0
+4355,kia/sorento,holdout,-1
+4357,audi/q8,train,0
+4358,audi/a3,holdout,-1
+4359,audi/q8,train,0
+4361,audi/q5,train,3
+4362,audi/q5,train,3
+4363,audi/q5,train,3
+4364,audi/q5,train,3
+4365,audi/q5,train,3
+4366,audi/q5,train,3
+4367,audi/q5,train,3
+4368,mg/hs,train,4
+4369,mg/hs,train,4
+4370,bmw/x7,train,2
+4371,bmw/x7,train,2
+4372,bmw/x7,train,2
+4374,byd/sealion 7,train,4
+4375,byd/sealion 7,train,4
+4376,bmw/serie 4,holdout,-1
+4378,bmw/x6,train,2
+4379,jeep/avenger,train,3
+4380,bmw/z4,train,4
+4381,kgm/rexton,train,2
+4382,chery/tiggo 3x,train,3
+4383,kgm/rexton,train,2
+4384,kgm/rexton,train,2
+4385,kgm/rexton,train,2
+4386,kgm/tivoli,holdout,-1
+4387,kgm/tivoli,holdout,-1
+4388,kgm/tivoli,holdout,-1
+4389,kgm/torres,holdout,-1
+4390,kgm/torres,holdout,-1
+4391,kgm/torres,holdout,-1
+4392,kgm/torres,holdout,-1
+4393,kgm/torres,holdout,-1
+4397,zeekr/7x,train,2
+4398,zeekr/7x,train,2
+4399,zeekr/7x,train,2
+4400,zeekr/001,holdout,-1
+4403,gwm/haval h6,train,0
+4404,gwm/haval h6,train,0
+4405,renault/austral,train,4
+4406,renault/austral,train,4
+4407,zeekr/x,train,0
+4408,byd/seal 5,train,4
+4409,byd/seal 5,train,4
+4410,kia/sorento,holdout,-1
+4424,soueast/s 05,holdout,-1
+4425,citroen/c4,train,3
+4426,citroen/c4,train,3
+4427,citroen/c3,holdout,-1
+4428,renault/5 e tech,train,4
+4429,citroen/c3,holdout,-1
+4430,peugeot/208,holdout,-1
+4431,peugeot/208,holdout,-1
+4435,exeed/rx,train,1
+4438,exeed/rx,train,1
+4439,exeed/exlantix es,holdout,-1
+4440,exeed/et,train,3
+4441,rox/01,train,2
+4442,rox/01,train,2
+4443,dacia/sandero,holdout,-1
+4445,dacia/sandero,holdout,-1
+4447,dacia/sandero,holdout,-1
+4448,dacia/sandero,holdout,-1
+4452,dacia/sandero,holdout,-1
+4453,dacia/sandero,holdout,-1
+4454,dacia/sandero,holdout,-1
+4455,dacia/logan,train,1
+4458,dacia/logan,train,1
+4459,dacia/logan,train,1
+4460,dacia/logan,train,1
+4464,mg/mg3,train,0
+4466,omoda/e5,train,4
+4468,omoda/c5,holdout,-1
+4469,jaecoo/j7,train,3
+4470,omoda/c5,holdout,-1
+4471,omoda/c5,holdout,-1
+4472,seat/ibiza,train,0
+4473,seat/ibiza,train,0
+4474,seat/ibiza,train,0
+4478,honda/cr v,train,4
+4479,tesla/model 3,train,4
+4480,tesla/model 3,train,4
+4481,tesla/model y,train,3
+4482,tesla/model y,train,3
+4490,audi/a3,holdout,-1
+4491,audi/a3,holdout,-1
+4492,audi/q3,train,4
+4493,audi/q3,train,4
+4494,audi/q3,train,4
+4495,audi/q3,train,4
+4496,audi/q3,train,4
+4498,audi/q3,train,4
+4499,audi/q3,train,4
+4500,audi/q3,train,4
+4502,smart/1,train,4
+4503,smart/1,train,4
+4504,smart/1,train,4
+4505,smart/1,train,4
+4506,smart/3,train,3
+4507,smart/3,train,3
+4508,smart/3,train,3
+4509,smart/3,train,3
+4510,smart/5,train,0
+4511,smart/5,train,0
+4512,smart/5,train,0
+4513,smart/5,train,0
+4514,geely/coolray,train,1
+4515,geely/coolray,train,1
+4516,jetour/dashing,train,2
+4517,jetour/dashing,train,2
+4518,toyota/c hr,train,1
+4519,toyota/c hr,train,1
+4520,toyota/c hr,train,1
+4521,audi/q2,train,4
+4530,zeekr/x,train,0
+4531,zeekr/7x,train,2
+4532,gwm/haval jolion,train,4
+4533,gwm/haval jolion,train,4
+4534,gwm/haval jolion,train,4
+4535,jetour/t2,holdout,-1
+4536,jetour/t2,holdout,-1
+4538,peugeot/208,holdout,-1
+4539,kia/ev5,train,2
+4540,alfa romeo/junior,train,1
+4541,audi/q5,train,3
+4542,audi/q8,train,0
+4543,seat/leon,train,3
+4544,mahindra/xuv 3xo,train,2
+4545,mahindra/xuv 3xo,train,2
+4546,mahindra/xuv 3xo,train,2
+4547,mahindra/xuv 3xo,train,2
+4548,byd/atto 2,holdout,-1
+4549,byd/atto 2,holdout,-1
+4550,bmw/serie 1,train,0
+4551,bmw/serie 2,train,3
+4552,bmw/x7,train,2
+4553,bmw/x7,train,2
+4554,bmw/x6,train,2
+4557,bmw/serie 5,train,0
+4558,bmw/serie 5,train,0
+4559,bmw/serie 5,train,0
+4560,bmw/serie 5,train,0
+4561,bmw/serie 5,train,0
+4562,bmw/serie 5,train,0
+4563,bmw/serie 5,train,0
+4565,bmw/serie 5,train,0
+4566,bmw/ix,train,1
+4567,rox/adamas,holdout,-1
+4568,rox/adamas,holdout,-1
+4571,exeed/vx,train,2
+4572,baic/bj30e,train,1
+4573,baic/bj30e,train,1
+4574,kia/picanto,train,0
+4575,kia/sorento,holdout,-1
+4576,kia/ev5,train,2
+4579,toyota/bz4x,train,4
+4580,chery/arrizo 6,train,0
+4581,citroen/c5 aircross,holdout,-1
+4582,citroen/c5 aircross,holdout,-1
+4583,citroen/c5 aircross,holdout,-1
+4584,jeep/compass,train,4
+4585,jeep/compass,train,4
+4586,lexus/rz,holdout,-1
+4587,toyota/rav 4,train,3
+4588,toyota/rav 4,train,3
+4589,toyota/rav 4,train,3
+4590,toyota/rav 4,train,3
+4591,toyota/rav 4,train,3
+4593,audi/a6,train,0
+4594,audi/a6,train,0
+4595,opel/mokka,train,0
+4596,opel/mokka,train,0
+4597,opel/mokka,train,0
+4598,renault/captur,train,4
+4599,renault/captur,train,4
+4600,renault/captur,train,4
+4601,soueast/s08 dm,train,1
+4602,xpeng/g6,train,2
+4603,xpeng/g6,train,2
+4604,xpeng/g6,train,2
+4605,xpeng/g9,train,1
+4606,xpeng/g9,train,1
+4607,xpeng/g9,train,1
+4609,ds/4,train,3
+4610,ds/4,train,3
+4611,ds/4,train,3
+4612,changan/cs15,train,3
+4613,changan/cs15,train,3
+4614,changan/cs15,train,3
+4615,geely/ex2,train,1
+4616,citroen/c3,holdout,-1
+4617,citroen/c4,train,3
+4618,volkswagen/caddy,train,0
+4620,deepal/g318,holdout,-1
+4621,deepal/g318,holdout,-1
+4622,citroen/c3,holdout,-1
+4623,citroen/c3,holdout,-1
+4624,citroen/c3,holdout,-1
+4625,kia/seltos,train,2
+4626,kia/seltos,train,2
+4627,kia/seltos,train,2
+4628,kia/picanto,train,0
+4631,kia/seltos,train,2
+4632,renault/clio,holdout,-1
+4633,renault/clio,holdout,-1
+4634,renault/clio,holdout,-1
+4635,renault/clio,holdout,-1
+4636,renault/clio,holdout,-1
+4637,renault/clio,holdout,-1
+4642,byd/sealion 5,train,2
+4643,byd/atto 3,train,2
+4644,byd/atto 3,train,2
+4649,renault/rafale,train,3
+4650,renault/rafale,train,3
+4651,denza/z9 gt,train,1
+4652,denza/z9 gt,train,1
+4653,xpeng/p7,train,3
+4657,opel/astra,train,0
+4658,opel/astra,train,0
+4660,peugeot/308,train,3
+4661,peugeot/308,train,3
+4662,peugeot/308,train,3
+4663,gac/s7,train,3
+4665,gac/emkoo,holdout,-1
+4666,gac/emkoo,holdout,-1
+4667,gac/emzoom,train,4
+4669,gac/emzoom,train,4
+4670,kia/sorento,holdout,-1
+4671,kia/pv5 passenger,train,1
+4672,kia/pv5 passenger,train,1
+4673,kia/pv5 passenger,train,1
+4674,kia/pv 5 cargo,train,0
+4675,kia/pv 5 cargo,train,0
+4678,changan/cs55,train,1
+4679,leapmotor/c10,train,4
+4682,leapmotor/b10,train,4
+4684,denza/b5,train,3
+4685,denza/b8,holdout,-1
+4686,denza/d9,train,0
+4688,fiat/grizzly,train,1
+4692,citroen/c3,holdout,-1
+4693,icaur/03t,holdout,-1
+4694,icaur/v27,train,3
+4696,icaur/v27,train,3
+4708,byd/sealion 5,train,2
+4709,jaecoo/j5,train,1
+4710,cupra/formentor,train,1
+4711,audi/q7,train,1
+4712,opel/corsa,train,3
+4713,jeep/avenger,train,3
+4714,jeep/compass,train,4
+4715,alfa romeo/tonale,train,4
+4716,alfa romeo/tonale,train,4
+4717,alfa romeo/tonale,train,4
+4718,mg/hs,train,4
+4719,jetour/t1,train,0
+4723,avatr/07,train,0
+4724,byd/ti7,train,0
+4726,avatr/11,train,0
+4727,avatr/11,train,0
+4728,byd/ti7,train,0
+4735,avatr/12,holdout,-1
+4737,jetour/g700,train,4
+4739,denza/b5,train,3
+4745,omoda/c5,holdout,-1
+4750,gac/gn8,train,0
+4751,gac/hyptec ht,train,4
+4752,gac/hyptec hyper ssr,train,1
+4756,mitsubishi/outlander,train,1
+4757,mitsubishi/outlander,train,1
+4758,citroen/c3,holdout,-1
+4760,chery/tiggo 9,train,2
+4761,bmw/x3,train,4
+4762,opel/frontera,train,1
+4763,opel/frontera,train,1
+4764,audi/a5,train,4
+4765,audi/a5,train,4
+4769,mercedes benz/glb,train,1
+4770,mercedes benz/glb,train,1
+4771,geely/monjaro,train,4
+4773,lexus/es,train,4
+4782,renault/boreal,holdout,-1
+4783,renault/boreal,holdout,-1
+4784,renault/boreal,holdout,-1
+4785,citroen/c3,holdout,-1
+4786,citroen/c4,train,3
+4787,skoda/kodiaq,train,1
+4788,fiat/grizzly,train,1
+4789,fiat/grizzly,train,1
+4790,fiat/grizzly,train,1
+4791,fiat/grizzly,train,1
+4792,fiat/grizzly,train,1
+4793,fiat/fastback,train,2
+4794,fiat/fastback,train,2
+4795,fiat/fastback,train,2
+4796,fiat/fastback,train,2
+4797,fiat/fastback,train,2
+4798,fiat/fastback,train,2
+4799,fiat/grizzly,train,1
+4800,fiat/grizzly,train,1
+4801,fiat/fastback,train,2
+4802,fiat/fastback,train,2
+4803,ds/n 8,holdout,-1
+4804,gwm/haval h7,train,4
+4805,gwm/haval h7,train,4
+4806,gwm/haval h7,train,4
+4808,seat/ibiza,train,0
+4809,peugeot/5008,train,1
+4810,peugeot/408,holdout,-1
+4811,volkswagen/tayron,holdout,-1
+4812,jaecoo/j5,train,1
+4813,bmw/x5,train,3
+4814,volkswagen/tayron,holdout,-1
+4815,volkswagen/tayron,holdout,-1
+4816,volkswagen/tayron,holdout,-1
+4817,bmw/serie 7,train,1
+4819,lotus/eletre,train,4
+4820,lotus/emira,train,0
+4823,lotus/emeya,train,2
+4825,jetour/t2,holdout,-1
+4826,lotus/eletre,train,4
+642,maserati/ghibli,holdout,-1

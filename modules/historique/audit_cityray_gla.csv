@@ -1,0 +1,21 @@
+﻿market;model;trim;source;source_url;observed_on;tariff_period;basis;original_amount;currency;amount_mad;exchange_rate;conversion_date;tax_status;registration_status;delivery_status;transport_status;metallic_paint_mad;registration_and_handover_combined_mad
+MA;Geely Cityray;Confort;Geely Maroc brochure;https://www.wandaloo.com/files/Voiture-Neuve/_brochure/geely/cityray.pdf#page=9;2026-12-10;2025-01;public_tariff;275000;MAD;275000;1;2026-12-10;included;excluded;unknown;unknown;5000;8500
+MA;Geely Cityray;Confort;Geely Maroc;https://geely.ma/modeles/cityray;2026-12-10;;starting_price;229900;MAD;229900;1;2026-12-10;unknown;unknown;unknown;unknown;;
+MA;Geely Cityray;Confort;moteur;https://www.moteur.ma/fr/neuf/voiture/geely/cityray/geely-cityray-15-td-essence-confort-3881.html;2026-12-08;;showroom;275000;MAD;275000;1;2026-12-08;unknown;unknown;unknown;unknown;;
+MA;Geely Cityray;Confort;moteur;https://www.moteur.ma/fr/neuf/voiture/geely/cityray/geely-cityray-15-td-essence-confort-3881.html;2026-12-08;;promotion;229900;MAD;229900;1;2026-12-08;unknown;unknown;unknown;unknown;;
+MA;Geely Cityray;Confort;wandaloo;https://www.wandaloo.com/neuf/geely/cityray/;2026-12-08;;public;275000;MAD;275000;1;2026-12-08;unknown;unknown;unknown;unknown;;
+MA;Geely Cityray;Confort;wandaloo;https://www.wandaloo.com/neuf/geely/cityray/;2026-12-08;;promotion;229900;MAD;229900;1;2026-12-08;unknown;unknown;unknown;unknown;;
+MA;Geely Cityray;Premium;Geely Maroc brochure;https://www.wandaloo.com/files/Voiture-Neuve/_brochure/geely/cityray.pdf#page=9;2026-12-10;2025-01;public_tariff;305000;MAD;305000;1;2026-12-10;included;excluded;unknown;unknown;5000;8500
+MA;Geely Cityray;Premium;Geely Maroc;https://geely.ma/modeles/cityray;2026-12-10;;starting_price;254900;MAD;254900;1;2026-12-10;unknown;unknown;unknown;unknown;;
+MA;Geely Cityray;Premium;moteur;https://www.moteur.ma/fr/neuf/voiture/geely/cityray/geely-cityray-15-td-essence-premium-3882.html;2026-12-08;;showroom;305000;MAD;305000;1;2026-12-08;unknown;unknown;unknown;unknown;;
+MA;Geely Cityray;Premium;moteur;https://www.moteur.ma/fr/neuf/voiture/geely/cityray/geely-cityray-15-td-essence-premium-3882.html;2026-12-08;;promotion;254900;MAD;254900;1;2026-12-08;unknown;unknown;unknown;unknown;;
+MA;Geely Cityray;Premium;wandaloo;https://www.wandaloo.com/neuf/geely/cityray/;2026-12-08;;public;305000;MAD;305000;1;2026-12-08;unknown;unknown;unknown;unknown;;
+MA;Geely Cityray;Premium;wandaloo;https://www.wandaloo.com/neuf/geely/cityray/;2026-12-08;;promotion;254900;MAD;254900;1;2026-12-08;unknown;unknown;unknown;unknown;;
+MA;Geely Cityray;Sport+;Geely Maroc brochure;https://www.wandaloo.com/files/Voiture-Neuve/_brochure/geely/cityray.pdf#page=9;2026-12-10;2025-01;public_tariff;330000;MAD;330000;1;2026-12-10;included;excluded;unknown;unknown;5000;8500
+MA;Geely Cityray;Sport+;Geely Maroc;https://geely.ma/modeles/cityray;2026-12-10;;starting_price;274900;MAD;274900;1;2026-12-10;unknown;unknown;unknown;unknown;;
+MA;Geely Cityray;Sport+;moteur;https://www.moteur.ma/fr/neuf/voiture/geely/cityray/geely-cityray-15-td-essence-sport-3569.html;2026-12-08;;showroom;330000;MAD;330000;1;2026-12-08;unknown;unknown;unknown;unknown;;
+MA;Geely Cityray;Sport+;moteur;https://www.moteur.ma/fr/neuf/voiture/geely/cityray/geely-cityray-15-td-essence-sport-3569.html;2026-12-08;;promotion;274900;MAD;274900;1;2026-12-08;unknown;unknown;unknown;unknown;;
+MA;Geely Cityray;Sport+;wandaloo;https://www.wandaloo.com/neuf/geely/cityray/;2026-12-08;;public;330000;MAD;330000;1;2026-12-08;unknown;unknown;unknown;unknown;;
+MA;Geely Cityray;Sport+;wandaloo;https://www.wandaloo.com/neuf/geely/cityray/;2026-12-08;;promotion;274900;MAD;274900;1;2026-12-08;unknown;unknown;unknown;unknown;;
+MA;Mercedes-Benz GLA 200 d;Progressive;Auto Nejma brochure;https://www.wandaloo.com/files/Voiture-Neuve/_brochure/mercedes/gla.pdf#page=2;2026-12-10;2025-09-15;published_tariff;499000;MAD;499000;1;2026-12-10;included;excluded;unknown;excluded;;
+MA;Mercedes-Benz GLA 200 d;AMG Line;Auto Nejma brochure;https://www.wandaloo.com/files/Voiture-Neuve/_brochure/mercedes/gla.pdf#page=2;2026-12-10;2025-09-15;published_tariff;579000;MAD;579000;1;2026-12-10;included;excluded;unknown;excluded;;

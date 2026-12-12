@@ -1,0 +1,176 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observatoire des prix automobiles · EHTP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#132f35;font:15px/1.5 system-ui,sans-serif}main,header{max-width:1170px;margin:auto;padding:0 24px}header,nav,.line,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding-block:20px;border-bottom:1px solid #cbd8d4}b.logo{font-size:18px;letter-spacing:-.5px}.logo:before{content:"";display:inline-block;width:13px;height:13px;border:4px solid #00977e;border-radius:50%;vertical-align:-3px;margin-right:9px}
+button,select,input{font:inherit;color:inherit;border:1px solid #cad8d4;border-radius:9px;background:white;padding:9px 14px;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#008770}button[aria-pressed=true]{background:#12383d;color:white}button:disabled{opacity:.4;cursor:default}h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1.4px;line-height:1.2;margin:6px 0 10px}h2{font-size:21px}small,.muted{color:#50676a}small{display:block;font-size:13px}.eyebrow{font-size:12px;font-weight:750;color:#007761;letter-spacing:1.6px;margin-top:26px}.grid{display:grid;grid-template-columns:1.16fr 1fr;gap:20px;margin:22px 0}.panel{background:white;border:1px solid #d9e1dd;border-radius:18px;overflow:hidden}.map{position:relative;background:#d3e8eb}.map svg{width:100%;height:100%;display:block;position:absolute}.pin{position:absolute;transform:translate(-50%,-50%);box-shadow:0 3px 12px #12383d22;font-weight:700;white-space:nowrap;padding:7px 13px}.pin:after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;transform:rotate(45deg);background:inherit}.pin span{display:block;font-size:12px;font-weight:500}.map small{position:absolute;bottom:8px;left:10px;font-size:11px;background:#ffffffda;padding:3px 7px;border-radius:5px}.detail{padding:24px}.amount{font-size:clamp(27px,3vw,36px);font-weight:750;letter-spacing:-1px;color:#00735e;margin-top:12px}.line{justify-content:space-between;padding:10px 0;border-bottom:1px solid #e7ece9}.note{background:#fff2da;border-radius:10px;color:#70481d;padding:12px 15px;margin:14px 0;font-size:14px}a{color:#006a5b;text-underline-offset:3px}footer{padding:14px 0 25px}.filters{margin:20px 0}input[type=search]{flex:1;min-width:160px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}td,th{border-bottom:1px solid #e1e8e5;padding:12px 16px}th{background:#e2ece8;font-size:13px}td:first-child{min-width:215px}td:not(:first-child){white-space:nowrap}.pages{display:flex;align-items:center;gap:10px;padding:12px;justify-content:flex-end}.pages span{margin-right:auto}.teal{color:#00735e;font-weight:700}[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.map{height:390px}header,main{padding-inline:14px}nav{gap:6px}nav button{padding:8px;font-size:13px}.detail{padding:17px}.pin{font-size:13px}.pages{font-size:13px}.pages button{padding:7px}}
+header{display:block;padding:16px 24px 12px}nav{margin-top:13px;gap:5px}nav button{font-size:14px;font-weight:600;background:transparent;border-color:transparent}
+body{background:#f5f7f9;color:#132f40}b.logo{font-size:20px}
+#intlTitle{font-size:clamp(24px,3vw,36px)}
+#intl .filters{margin:10px 0}#intl .grid{margin-top:15px}
+#markets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+#markets button{text-align:left;padding:14px 18px;border-radius:13px}
+#markets strong{display:block;font-size:clamp(16px,2vw,24px);letter-spacing:-.6px}
+#markets small{color:inherit;opacity:.9}
+#markets i{display:block;height:5px;background:#21b398;border-radius:4px;margin-top:10px}
+#markets button[aria-pressed=true]{background:#123a45}
+#markets span{font-size:13px;float:right}
+#intl .detail{padding:20px}
+@media(max-width:680px){#markets{grid-template-columns:1fr;gap:6px}#markets button{padding:9px 12px}#markets strong{display:inline;margin-left:10px;font-size:15px}#markets i{display:none}header{padding:12px}nav button{padding:7px;font-size:12px}}
+.filters label{min-width:0;max-width:100%}#historyVersion{width:100%}</style>
+<header><b class="logo">Observatoire automobile</b><nav><button aria-pressed="true">Carte des prix</button><button aria-pressed="false">Marché marocain</button><button aria-pressed="false">Rapprochements</button></nav></header>
+<main><section id="intl"><div class="eyebrow" id="intlDate">COMPARAISON INTERNATIONALE · 01 DÉC. 2026</div><h1 id="intlTitle">Dacia Sandero Essential TCe 100</h1><div class="filters"><label>Version <select id="compareVersion"><option value="sandero">Dacia Sandero Essential TCe 100</option></select></label></div>
+<p class="muted">34 versions · 10 modèles · 5 marques · Sélectionnez un pays pour consulter les conditions et la source.</p>
+<div id="markets" aria-label="Prix par pays"></div><div class="grid"><div class="panel map" id="map"><svg viewBox="0 0 600 598" preserveAspectRatio="none" aria-hidden="true"></svg><small>Repères nationaux · Fond Natural Earth 1:50m</small></div>
+<div class="panel detail"><div id="info" aria-live="polite"></div>
+<div class="note" id="intlNote">Comparaison indicative. La climatisation diffère selon le marché et certains frais restent inconnus. Les écarts affichés concernent les prix publiés.</div>
+<label id="acLabel"><input type="checkbox" id="ac"> Simuler la climatisation en France (+900 €)</label><small id="scenario"></small></div></div>
+<p id="fx"></p></section>
+<section id="catalog" hidden><div class="eyebrow">MAROC · 08 DÉC. 2026</div><h1 id="title"></h1><p id="intro"></p>
+<div class="filters"><input type="search" id="q" placeholder="Marque, modèle ou version…" aria-label="Recherche"><select id="brand" aria-label="Marque"></select><select id="filter" aria-label="Filtre"></select><label id="promoLabel"><input type="checkbox" id="promo"> Avec promotion</label></div>
+<div class="panel"><div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div><div class="pages"><span id="count" aria-live="polite"></span><button id="prev">Précédent</button><button id="next">Suivant</button></div></div>
+<div class="note">Les prix showroom et publics restent à vérifier auprès des constructeurs. Une case vide (—) signale une donnée absente. Les promotions sont présentées séparément.</div></section>
+<footer><small>EHTP · GIS 2026 &nbsp; / &nbsp; Bensaid Zakaria &amp; Bouziane Youness</small></footer></main>
+<script>
+const [sanderoMarkets,list,pairs,paths,extras]=__DATA__;
+let markets=sanderoMarkets;
+const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:2}), money=n=>n?fmt(n)+' MAD':'—';
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>';
+const names={MA:'Maroc',FR:'France',ES:'Espagne'}, codes={MAR:'MA',FRA:'FR',ESP:'ES'}, loc={MA:[33,82],FR:[56,21],ES:[36,49]};
+const svg=document.querySelector('svg');
+svg.innerHTML=paths.map(([k,d])=>'<path data-market="'+(codes[k]||'')+'" d="'+d+'" stroke="#ffffff" stroke-width="1.1"/>').join('');
+let selected='MA';
+for(const r of markets){
+ const k=r.market,b=document.createElement('button'); b.className='pin';b.id=k;
+ b.style.left=loc[k][0]+'%';b.style.top=loc[k][1]+'%';b.onclick=()=>{selected=k;renderMap()};$('map').append(b)
+}
+for(const el of svg.children)if(el.dataset.market){el.style.cursor='pointer';el.onclick=()=>$(el.dataset.market).click()}
+const groups=new Map([['sandero',sanderoMarkets]]);
+for(const row of extras){if(!groups.has(row.comparison_id)){groups.set(row.comparison_id,[]);$('compareVersion').add(new Option(row.comparison_name,row.comparison_id))}groups.get(row.comparison_id).push(row)}
+for(const car of ['BYD Atto 3','Tesla Model 3','Tesla Model Y','Porsche 911','Dacia Sandero','Dacia Bigster','Renault Austral','Renault Captur','Renault Clio','Renault Rafale']){
+ const group=document.createElement('optgroup');
+ group.label=car;
+ for(const option of Array.from($('compareVersion').options)){
+   if(option.text.startsWith(car)) group.append(option);
+ }
+ $('compareVersion').append(group);
+}
+$('compareVersion').value='sandero';
+const isSandero=()=> $('compareVersion').value==='sandero';
+function amount(r){return Math.round((+r.original_amount+(isSandero()&&r.market==='FR'&&$('ac').checked?+r.manual_ac_option_original_amount:0))*r.mad_per_original_unit*100)/100}
+function renderPrices(reference){
+ const target = $('markets');
+ const max = Math.max(...markets.map(amount));
+ target.replaceChildren();
+ for(const row of markets){
+   const price = amount(row);
+   const change = (price / amount(reference) - 1) * 100;
+   const button = document.createElement('button');
+   button.setAttribute('aria-pressed', row.market === selected);
+   const delta = document.createElement('span');
+   delta.textContent = row.market === 'MA' ? 'Référence' :
+     (change > 0 ? '+' : '') + fmt(change) + ' %';
+   const value = document.createElement('strong');
+   value.textContent = money(price);
+   const detail = document.createElement('small');
+   detail.textContent = row.market === 'MA' ? 'Prix local' :
+     fmt(row.original_amount) + ' € publiés' +
+     (row.market === 'FR' && $('ac').checked ? ' · option simulée' : '');
+   const bar = document.createElement('i');
+   bar.style.width = (100 * price / max) + '%';
+   button.append(delta, names[row.market], value, detail, bar);
+   button.onclick = () => $(row.market).click();
+   target.append(button);
+ }
+}
+function renderMap(){
+ const fr=markets.find(r=>r.market==='FR'),ma=markets.find(r=>r.market==='MA');
+ renderPrices(ma);
+ for(const el of svg.children)el.style.fill=el.dataset.market===selected?'#64b6a1':el.dataset.market?'#bad9ca':'#edf0e6';
+ for(const r of markets){const k=r.market;$(k).setAttribute('aria-pressed',k===selected);$(k).innerHTML=names[k]+(k==='FR'&&$('ac').checked?' *':'')+'<span>'+money(amount(r))+'</span>'}
+ const r=markets.find(r=>r.market===selected),k=r.market,sim=k==='FR'&&$('ac').checked,diff=amount(r)-amount(ma);
+ const line=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>';
+ if(r.engine){
+  const taxes = r.taxes === 'included' ? 'Incluses' : 'À vérifier';
+  const eur = k === 'MA' ? 'Prix en dirhams' : fmt(r.original_amount)+' € publiés';
+  $('info').innerHTML = '<h2>'+names[k]+'</h2><small>'+esc(r.version)+'</small>'+
+    '<div class="amount">'+money(amount(r))+'</div><small>'+eur+'</small>'+
+    line('Écart indicatif avec le Maroc',k==='MA'?'Référence':(diff>0?'+':'')+money(diff))+
+    line('Motorisation',esc(r.engine))+line('Base du prix',esc(r.price_basis))+
+    line('Taxes',taxes)+line('Immatriculation et livraison',r.delivery==='included'?'Transport inclus · formalités à vérifier':'À vérifier')+
+    line('Hors promotion','À confirmer')+
+    '<p>'+link(r.observation_source,'Consulter la source du prix')+'</p>'+
+    '<small>'+esc(r.evidence)+' · consultation '+esc(r.observed_on)+'</small>';
+  $('fx').innerHTML='<small>Conversion du '+esc(fr.conversion_date)+' au taux commun du '+esc(fr.fx_rate_date)+
+    ' · 1 EUR = '+fr.mad_per_original_unit.replace('.',',')+' MAD · '+link(fr.fx_source,'Cours historique')+'</small>';
+  return;
+ }
+ if(!isSandero()){
+  const tax=r.registration==='excluded'?'Immatriculation exclue':'Immatriculation inconnue';
+  $('info').innerHTML='<h2>'+names[k]+'</h2><small>'+esc(r.version)+'</small><div class="amount">'+money(amount(r))+'</div><small>'+
+    (k==='MA'?'Prix publié en dirhams':fmt(r.original_amount)+' € publiés')+'</small>'+
+    line('Écart arithmétique avec le Maroc',k==='MA'?'Référence':(diff>0?'+':'')+money(diff))+
+    line('Motorisation / boîte','200 ch · hybride · BVH4')+line('Taxes','TTC')+line('Frais',tax+' · livraison inconnue')+
+    '<p style="margin:12px 0">'+esc(r.additional_evidence_note)+'</p>'+link(r.observation_source,'Prix constructeur')+' · '+link(r.additional_evidence_url,'Fiche modèle')+
+    '<small>Relevé '+esc(r.observed_on)+' · tarif applicable à partir du '+esc(r.tariff_application)+'</small>';
+  $('fx').innerHTML='<small>Conversion du '+esc(r.conversion_date)+' · taux du '+esc(fr.fx_rate_date)+' · 1 EUR = '+esc(fr.mad_per_original_unit.replace('.',','))+' MAD · '+link(fr.fx_source,'Cours historique de clôture')+'</small>';
+  return;
+ }
+
+ $('info').innerHTML='<h2>'+names[k]+(sim?' · Simulation':'')+'</h2><small>'+esc(r.version)+'</small><div class="amount">'+money(amount(r))+'</div><small>'+
+ (k==='MA'?'Prix publié en dirhams':fmt(r.original_amount)+' € publiés'+(sim?' · '+fmt(+r.original_amount+ +r.manual_ac_option_original_amount)+' € avec option':''))+'</small>'+
+ line('Écart avec le Maroc',k==='MA'?'Référence':(diff>0?'+':'')+money(diff))+
+ line('Climatisation',({MA:'Incluse sur cette configuration',ES:'De série',FR:sim?'Ajout simulé':'Option · 900 €'})[k])+
+ line('Immatriculation et livraison','Inconnues')+
+ '<p style="margin:12px 0">'+({MA:'Statut fiscal absent du relevé initial. Une capture Dacia confirme 133 000 MAD TTC sans option ajoutée.',FR:'Tarif conseillé TTC hors options. Le relevé initial ne précisait pas les taxes.',ES:'Prix comptant hors promotion, taxes incluses.'})[k]+'</p>'+
+ link(r.observation_source,'Prix publié')+' · '+link(r.equipment_evidence_url,'Équipement')+(r.additional_evidence_url?' · '+link(r.additional_evidence_url,'Tarif'):'');
+ $('scenario').textContent=$('ac').checked?'* Simulation uniquement. Le prix publié reste de 13 990 €.':'';
+ $('fx').innerHTML='<small>Conversion du 01/12/2026 · 1 EUR = '+fr.mad_per_original_unit.replace('.',',')+' MAD · '+link(fr.fx_source,'Pound Sterling Live, taux moyen historique')+'</small>'
+}
+$('ac').onchange=()=>{selected='FR';renderMap()};
+$('compareVersion').onchange=()=>{
+ markets=groups.get($('compareVersion').value);$('ac').checked=false;selected='MA';
+ $('acLabel').hidden=!isSandero();$('scenario').textContent='';
+ $('intlDate').textContent=isSandero()?'COMPARAISON INTERNATIONALE · 01 DÉC. 2026':'COMPARAISON INTERNATIONALE · 10 DÉC. 2026';
+ $('intlTitle').textContent=isSandero()?'Dacia Sandero Essential TCe 100':markets[0].comparison_name;
+ $('intlNote').textContent=isSandero()?
+ 'Comparaison indicative. Climatisation différente. Les captures des 9 et 10 décembre indiquent une boîte manuelle 5 rapports au Maroc et 6 en France/Espagne. Frais inconnus.':
+ 'Correspondance de motorisation et de finition. Équipement complet et conditions de frais à vérifier. Statut hors remise du prix marocain à confirmer. Écarts entre prix publiés.';
+ if(markets[0].conditions){
+   $('intlDate').textContent='COMPARAISON INDICATIVE · '+(markets[0].group_name==='BYD Atto 3'?'EUROPE 2025 / MAROC 2026':'DÉCEMBRE 2026');
+   $('intlNote').textContent=markets[0].conditions;
+ }else if(markets[0].engine){
+   $('intlDate').textContent='PRIX INDICATIFS · MAROC 09/12 · FRANCE ET ESPAGNE '+(markets[1].observed_on.endsWith('10')?'10/12':'12/12')+' · 2026';
+   $('intlNote').textContent='Finition et motorisation rapprochées. Prix de départ relevés à des dates différentes. Remises, millésimes, équipements et frais peuvent varier. Les écarts affichés sont indicatifs.';
+ }
+ renderMap();
+};
+$('intlNote').textContent='Comparaison indicative. Climatisation différente. Les captures des 9 et 10 décembre indiquent une boîte manuelle 5 rapports au Maroc et 6 en France/Espagne. Frais inconnus.';
+renderMap();
+let mode=0,page=0;
+const labels={same_amount:'Même promotion',neither_reported:'Aucune signalée',different_amount:'Montants différents',one_source_only:'Une seule source'};
+const options=items=>Object.entries(items).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+function render(){
+ const match=mode===2,q=norm($('q').value),brand=$('brand').value,f=$('filter').value;
+ const rows=(match?pairs:list).filter(r=>(!brand||(r.brand_key||r.brand)===brand)&&(!f||(match?r.promotion_comparison:r.source)===f)&&(match||!$('promo').checked||r.promo_mad)&&norm([r.brand_key||r.brand,r.model_key||r.model,r.version_raw||r.version_moteur,r.version_wandaloo||''].join(' ')).includes(q));
+ const start=page*15;
+ $('head').innerHTML='<tr>'+(match?['Version','Prix commun','Promo Moteur','Promo Wandaloo','Comparaison','Sources']:['Version','Source','Carburant','Showroom / public','Promotion']).map(s=>'<th>'+s+'</th>').join('')+'</tr>';
+ $('body').innerHTML=rows.slice(start,start+15).map(r=>{
+ const v='<b style="text-transform:capitalize">'+esc((r.brand_key||r.brand)+' '+(r.model_key||r.model))+'</b><small>'+esc(r.version_raw||r.version_moteur)+'</small>';
+ return '<tr>'+(match?[v,money(r.showroom_mad),money(r.moteur_discounted_mad),money(r.wandaloo_promo_mad),labels[r.promotion_comparison],link(r.moteur_url,'M #'+r.moteur_id)+' · '+link(r.wandaloo_url,'W #'+r.wandaloo_id)]:[v,link(r.source_url,r.source+' #'+r.source_id),esc(r.fuel||'—'),money(r.base_mad),money(r.promo_mad)]).map(s=>'<td>'+s+'</td>').join('')+'</tr>'
+ }).join('');
+ $('count').textContent=rows.length?(start+1)+'–'+Math.min(start+15,rows.length)+' sur '+fmt(rows.length):'Aucun résultat';$('prev').disabled=!page;$('next').disabled=start+15>=rows.length
+}
+function reset(){page=0;render()}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{
+ mode=i;document.querySelectorAll('nav button').forEach((el,j)=>el.setAttribute('aria-pressed',j===i));$('intl').hidden=!!i;$('catalog').hidden=!i;if(!i)return;
+ const m=i===2;$('title').textContent=m?pairs.length+' rapprochements à vérifier':fmt(list.length)+' annonces au Maroc';
+ $('intro').textContent=m?'Même prix de base et caractéristiques concordantes. Les deux promotions restent visibles pour chaque paire.':'1 144 annonces Moteur.ma et 967 annonces Wandaloo. Une version peut apparaître sur les deux sites.';
+ $('brand').innerHTML=options({'':'Toutes les marques',...Object.fromEntries([...new Set((m?pairs:list).map(r=>r.brand_key||r.brand))].sort().map(x=>[x,x.toUpperCase()]))});
+ $('filter').innerHTML=options(m?{'':'Toutes les promotions',...labels}:{'':'Toutes les sources',moteur:'Moteur.ma',wandaloo:'Wandaloo'});$('promoLabel').hidden=m;$('promo').checked=false;$('q').value='';reset()
+});
+for(const k of ['q','brand','filter','promo'])$(k).oninput=reset;
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+</script></html>
