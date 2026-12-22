@@ -87,7 +87,11 @@ function renderPrices(reference){
 function renderMap(){
  const fr=markets.find(r=>r.market==='FR'),ma=markets.find(r=>r.market==='MA');
  renderPrices(ma);
- for(const el of svg.children)el.style.fill=el.dataset.market===selected?'#64b6a1':el.dataset.market?'#bad9ca':'#edf0e6';
+ for(const el of svg.children){
+  const active=el.dataset.market===selected;
+  el.dataset.obsSelected=String(active);
+  el.setAttribute('fill',active?'#64b6a1':el.dataset.market?'#bad9ca':'#edf0e6');
+ }
  for(const r of markets){const k=r.market;$(k).setAttribute('aria-pressed',k===selected);$(k).innerHTML=names[k]+(k==='FR'&&$('ac').checked?' *':'')+'<span>'+money(amount(r))+'</span>'}
  const r=markets.find(r=>r.market===selected),k=r.market,sim=k==='FR'&&$('ac').checked,diff=amount(r)-amount(ma);
  const line=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>';
