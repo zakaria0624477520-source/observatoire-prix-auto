@@ -36,7 +36,10 @@ def main():
         final = Path(temp) / "index.html"
         subprocess.run([sys.executable, "-X", "utf8", str(catalogue / "construire.py"),
                         str(model / "index.html"), str(final)], cwd=catalogue, check=True)
-        final.replace(ROOT / "index.html")
+        presented = Path(temp) / "observatoire.html"
+        subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "interface" / "construire.py"),
+                        str(final), str(presented)], check=True)
+        presented.replace(ROOT / "index.html")
     print("Application disponible dans index.html")
 
 

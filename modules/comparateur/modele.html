@@ -165,7 +165,7 @@ function render(){
 }
 function reset(){page=0;render()}
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{
- mode=i;document.querySelectorAll('nav button').forEach((el,j)=>el.setAttribute('aria-pressed',j===i));$('intl').hidden=!!i;$('catalog').hidden=!i;if(!i)return;
+ mode=i;document.querySelectorAll('nav button').forEach(el=>el.setAttribute('aria-pressed',el===b));$('intl').hidden=!!i;$('catalog').hidden=!i;if(!i)return;
  const m=i===2;$('title').textContent=m?pairs.length+' rapprochements à vérifier':fmt(list.length)+' annonces au Maroc';
  $('intro').textContent=m?'Même prix de base et caractéristiques concordantes. Les deux promotions restent visibles pour chaque paire.':'1 144 annonces Moteur.ma et 967 annonces Wandaloo. Une version peut apparaître sur les deux sites.';
  $('brand').innerHTML=options({'':'Toutes les marques',...Object.fromEntries([...new Set((m?pairs:list).map(r=>r.brand_key||r.brand))].sort().map(x=>[x,x.toUpperCase()]))});
