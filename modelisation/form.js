@@ -1,5 +1,5 @@
  const view=document.getElementById('estimation'),nav=document.querySelector('nav'),btn=document.createElement('button');
- btn.textContent='Estimation';btn.setAttribute('aria-pressed','false');document.querySelector('main').insertBefore(view,document.querySelector('footer'));
+ btn.textContent='Prix showroom';btn.setAttribute('aria-pressed','false');document.querySelector('main').insertBefore(view,document.querySelector('footer'));
  for(const other of nav.children)other.addEventListener('click',()=>{view.hidden=true;btn.setAttribute('aria-pressed','false')});
  nav.append(btn);btn.onclick=()=>{
   for(const id of ['intl','catalog','dealerView','priceHistory'])document.getElementById(id).hidden=true;

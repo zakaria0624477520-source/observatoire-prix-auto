@@ -32,7 +32,11 @@ def main():
         for script in ["interface.py", "build.py"]:
             subprocess.run([sys.executable, "-X", "utf8", script, str(previous)],
                            cwd=model, check=True)
-        (model / "index.html").replace(ROOT / "index.html")
+        catalogue = modules / "catalogue"
+        final = Path(temp) / "index.html"
+        subprocess.run([sys.executable, "-X", "utf8", str(catalogue / "construire.py"),
+                        str(model / "index.html"), str(final)], cwd=catalogue, check=True)
+        final.replace(ROOT / "index.html")
     print("Application disponible dans index.html")
 
 

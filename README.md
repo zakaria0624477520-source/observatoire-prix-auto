@@ -4,8 +4,14 @@
 
 **EHTP · 2e année GIS · Bensaid Zakaria et Bouziane Youness**
 
-Pour comparer le prix d’une voiture au Maroc, en France et en Espagne, ouvrir [index.html](index.html) dans un navigateur après extraction. Les six vues fonctionnent hors ligne. Les liens vers les sources nécessitent une connexion.
+L’application en ligne présente la dernière version. Pour une copie locale à jour, reconstruire `index.html` avec les commandes ci-dessous, puis l’ouvrir dans un navigateur. Les liens vers les sources nécessitent une connexion.
 
+
+## Prix catalogue au Maroc
+
+L’onglet **Prix catalogue** présente 135 tarifs documentés et permet de calculer une estimation sur les profils couverts. L’étude utilise 124 versions de trois marques, avec un test réservé par famille. Le modèle Ridge donne une MAE de 121 728 MAD sur les 17 versions réservées. Les données, les sources et les limites figurent dans [le dossier catalogue](modules/catalogue/README.md).
+
+Le [rapport PDF d’origine](docs/Rapport_complet.pdf) décrit l’expérience showroom. La note du dossier catalogue documente l’extension postérieure à ce rapport.
 
 ## Comparaison internationale · 34 versions
 
@@ -17,7 +23,7 @@ Le lot initial couvre les Dacia Sandero et Bigster ainsi que les Renault Austral
 
 1. **Carte des prix** — Sélectionner l’Austral Techno puis la France. Le prix publié de 43 400 € correspond à 478 307,06 MAD au taux du 9 décembre 2026. Le prix marocain de 360 000 MAD sert de référence. Vérifier les conditions et les équipements dans le panneau du pays.
 2. **Concessions et historique** — Filtrer les points de vente par marque. Dans l’historique, choisir une version et consulter la date et la provenance de chaque relevé.
-3. **Estimation** — Rechercher « Austral », sélectionner une finition et ouvrir les équipements. Comparer les jantes de 19 et 20 pouces puis lancer le calcul. La fiche fournit les caractéristiques de départ, y compris les champs repliés.
+3. **Prix catalogue** — Chercher « Austral Techno », relever le tarif public TTC avant remise du barème PGR, puis reprendre les caractéristiques et calculer l’estimation pour comparer les deux montants.
 
 ## Données et méthode
 
@@ -30,7 +36,7 @@ Le lot initial couvre les Dacia Sandero et Bigster ainsi que les Renault Austral
 | [Données du modèle](modelisation/enrichi.csv) | 835 fiches marocaines, caractéristiques, URL et empreintes des captures |
 | [Partition](modelisation/partition.csv) | 642 lignes de développement et 193 lignes réservées, regroupées par famille |
 
-La cible expérimentale est le prix showroom au 8 décembre 2026. La confirmation du prix catalogue constructeur avant remise reste nécessaire. Les montants clé en main et les promotions ont leur propre interprétation. Les comparaisons entre pays dépendent des frais et des équipements couverts.
+Le modèle historique de l’onglet **Prix showroom** utilise les prix showroom au 8 décembre 2026. L’estimateur catalogue est évalué sur son propre échantillon. Les montants clé en main et les promotions ont leur propre interprétation. Les comparaisons entre pays dépendent des frais et des équipements couverts.
 
 ## Évaluation
 
@@ -59,7 +65,7 @@ Les chiffres du texte explicatif correspondent à cette édition de décembre 20
 
 ## Publication GitHub Pages
 
-Déposer le contenu du dossier à la racine du dépôt, y compris .github. Dans Settings → Pages, choisir GitHub Actions. Dans Actions, lancer manuellement « Publier l’observatoire ». Le workflow reconstruit le site et envoie uniquement index.html à Pages. Après publication, vérifier l’adresse affichée dans une fenêtre privée et ajouter cette adresse au début du README.
+GitHub Actions reconstruit et publie la page à chaque mise à jour de main. Le workflow « Publier l’observatoire » peut également être lancé manuellement. Le lien vers le site est en tête de ce document.
 
 La carte des concessions affiche 100 fiches pour 17 marques, dont 44 géolocalisées à 43 emplacements, 54 regroupées par ville avec lien Google Maps et 2 sans repère. Plusieurs marques peuvent partager une adresse. Le fichier modules/reseau/reseau_complementaire.csv documente les sources des nouveaux repères. Les réseaux ne sont pas exhaustifs.
 

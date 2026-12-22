@@ -2,6 +2,13 @@
 
 **EHTP · 2e année GIS · Bensaid Zakaria et Bouziane Youness**
 
+
+## Mise à jour du 22 décembre 2026
+
+L’application [est publiée](https://zakaria0624477520-source.github.io/observatoire-prix-auto/). L’onglet **Prix catalogue** permet de retrouver un tarif publié avant remise et d’obtenir une estimation sur les profils couverts. Montrer l’Austral Techno, dont le barème PGR donne 360 000 MAD TTC avant remise, puis comparer ce montant à l’estimation.
+
+La nouvelle cible et ses métriques sont détaillées dans [la note catalogue](../modules/catalogue/README.md). Utiliser les deux protocoles séparément. Le déroulé ci-dessous documente l’expérience showroom d’origine.
+
 ## Déroulé sur 15 minutes
 
 | Temps | Support | Message à transmettre |
@@ -52,7 +59,7 @@ Pour la répétition, ouvrir à l’avance le fichier index.html du dossier Mult
 - **Le modèle apprend-il le tarif catalogue ?** L’expérience mesure le prix showroom Moteur.ma. Pour passer au tarif catalogue, chaque cible doit être rattachée à une source constructeur datée qui identifie la version et confirme le prix avant remise.
 - **Pourquoi garder la RMSE si la sélection utilise la MAE ?** La MAE rend l’erreur moyenne lisible en MAD. La RMSE révèle la sensibilité aux erreurs individuelles de grande amplitude.
 - **L’écart France–Maroc représente-t-il une économie à l’achat ?** Il représente l’écart entre les montants observés et convertis. Une économie comparable exige de vérifier l’équipement, les taxes, l’immatriculation et la livraison.
-- **Pouvez-vous présenter une URL publique ?** Cette version est démontrable hors ligne. Le dépôt GitHub et le lien public restent à vérifier avant de les annoncer.
+- **Pouvez-vous présenter une URL publique ?** La version déployée est accessible par le lien en tête de ce guide. Reconstruire index.html pour la démonstration de secours hors ligne.
 
 ## Conclusion à dire
 

@@ -1,0 +1,224 @@
+<style>
+#priceCatalogue {max-width:1150px;margin:0 auto 40px}
+#priceCatalogue .ct-intro {max-width:75ch;color:#385659}
+#priceCatalogue .ct-grid {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+#priceCatalogue .ct-card {padding:20px;min-width:0}
+#priceCatalogue .ct-card h2 {margin-top:0}
+#priceCatalogue .ct-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#priceCatalogue label {display:block;font-weight:600;min-width:0}
+#priceCatalogue input,#priceCatalogue select {display:block;box-sizing:border-box;width:100%;margin:5px 0 10px;padding:9px;border:1px solid #a5bfba;border-radius:7px;background:white;color:#163a41;font:inherit}
+#priceCatalogue .ct-price {display:block;font-size:clamp(1.45rem,3.6vw,2.2rem);line-height:1.2;color:#146352;margin:10px 0}
+#priceCatalogue .ct-result {min-height:70px;background:#eaf4ef;border:1px solid #bacfc3;padding:14px;border-radius:9px;margin-top:12px;overflow-wrap:anywhere}
+#priceCatalogue .ct-caption {font-size:.93rem;color:#385659}
+#priceCatalogue .ct-small {font-size:.88rem;color:#385659}
+#priceCatalogue .ct-table {overflow-x:auto;margin:16px 0}
+#priceCatalogue td,#priceCatalogue th {padding:8px 12px}
+#priceCatalogue a {color:#12574b}
+@media(max-width:780px){#priceCatalogue .ct-grid{grid-template-columns:1fr}}
+</style>
+<section id="priceCatalogue" hidden>
+  <h1>Prix catalogue au Maroc</h1>
+  <p class="ct-intro">Consultez un tarif publié pour une version précise ou calculez une estimation indicative avant remise à partir des caractéristiques. Les montants sont en dirhams.</p>
+  <p id="ct-coverage" class="ct-caption"></p>
+  <div class="ct-grid">
+    <section class="panel detail ct-card">
+      <h2>Tarif publié</h2>
+      <label for="ct-filter">Rechercher une marque, un modèle ou une finition</label>
+      <input id="ct-filter" type="search" placeholder="Ex. Logan Expression ou Austral Techno">
+      <label for="ct-version">Version documentée</label>
+      <select id="ct-version"></select>
+      <div id="ct-reference" class="ct-result" role="status"></div>
+      <p><button id="ct-fill" type="button">Reprendre les caractéristiques</button></p>
+      <p id="ct-fill-status" class="ct-small" role="status"></p>
+      <p class="ct-small">Vérifiez la date du tarif avant de l’utiliser pour un achat. Les frais, options et promotions sont à confirmer auprès du vendeur.</p>
+    </section>
+    <section class="panel detail ct-card">
+      <h2>Estimer un prix catalogue</h2>
+      <form id="ct-form">
+        <div class="ct-fields">
+          <label>Marque<select id="ct-brand" required></select></label>
+          <label>Carrosserie<select id="ct-body" required></select></label>
+          <label>Énergie<select id="ct-fuel" required></select></label>
+          <label>Boîte<select id="ct-gearbox" required></select></label>
+        </div>
+        <label for="ct-power">Puissance (ch)</label>
+        <input id="ct-power" type="number" step="1" required aria-describedby="ct-scope">
+        <p id="ct-scope" class="ct-small"></p>
+        <button id="ct-submit" type="submit">Calculer l’estimation</button>
+      </form>
+      <div id="ct-estimate" class="ct-result" role="status">Renseignez les caractéristiques d’un profil couvert.</div>
+      <p class="ct-small">Les finitions ayant les mêmes caractéristiques d’entrée reçoivent la même estimation. Consultez le tarif publié quand votre version est disponible.</p>
+    </section>
+  </div>
+  <details class="panel detail ct-card">
+    <summary>Sources, validation et limites du modèle</summary>
+    <p id="ct-method"></p>
+    <div class="ct-table">
+      <table><thead><tr><th scope="col">Validation croisée</th><th scope="col">MAE (MAD)</th><th scope="col">RMSE (MAD)</th><th scope="col">MAE à poids égal par famille (MAD)</th></tr></thead><tbody id="ct-scores"></tbody></table>
+    </div>
+    <p id="ct-test"></p>
+    <p class="ct-caption">Le prix public TTC des barèmes Renault et Dacia est relevé dans la colonne qui précède la remise PGR. Pour Porsche, la source affiche le prix client conseillé de base. Les brochures anciennes restent consultables à titre historique. Cet échantillon couvre peu de marques et privilégie certaines gammes. Les modèles sont évalués par famille pour éviter de valider sur une finition proche déjà vue à l’entraînement.</p>
+    <p><a href="https://github.com/zakaria0624477520-source/observatoire-prix-auto/tree/main/modules/catalogue">Jeu de données, méthode et scripts</a></p>
+  </details>
+</section>
+<script>
+(() => {
+ const data = __CATALOGUE_DATA__;
+ const view = document.getElementById('priceCatalogue');
+ const nav = document.querySelector('nav');
+ const tab = document.createElement('button');
+ tab.textContent = 'Prix catalogue';
+ tab.setAttribute('aria-pressed','false');
+ document.querySelector('main').insertBefore(view,document.querySelector('footer'));
+ for (const other of nav.children) other.addEventListener('click',()=>{
+   view.hidden=true;
+   tab.setAttribute('aria-pressed','false');
+ });
+ nav.append(tab);
+ tab.addEventListener('click',()=>{
+   for (const id of ['intl','catalog','dealerView','priceHistory','estimation']) {
+     const section=document.getElementById(id);
+     if (section) section.hidden=true;
+   }
+   view.hidden=false;
+   for (const button of nav.children) button.setAttribute('aria-pressed',String(button===tab));
+ });
+
+ const $ = name => document.getElementById('ct-'+name);
+ const number = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
+ const mad = value => number.format(value)+' MAD';
+ const normalize = value => value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+ const node = (tag, text, className) => {
+   const element = document.createElement(tag);
+   if (className) element.className = className;
+   element.textContent = text;
+   return element;
+ };
+ const fields=Object.fromEntries(['brand','body','fuel','gearbox','power'].map(key=>[key,$(key)]));
+ const setOptions=(select, values, prefer)=>{
+   const previous=prefer ?? select.value;
+   select.replaceChildren(...values.map(value=>new Option(value,value)));
+   if (values.includes(previous)) select.value=previous;
+ };
+ const getScope=()=>data.scope.find(row=>row.brand===fields.brand.value && row.body===fields.body.value && row.fuel===fields.fuel.value);
+
+ function refreshProfile(preferred={}, resetPower=false){
+   setOptions(fields.brand,[...new Set(data.scope.map(row=>row.brand))],preferred.brand);
+   const matchingBrand=data.scope.filter(row=>row.brand===fields.brand.value);
+   setOptions(fields.body,[...new Set(matchingBrand.map(row=>row.body))],preferred.body);
+   const matchingBody=matchingBrand.filter(row=>row.body===fields.body.value);
+   setOptions(fields.fuel,[...new Set(matchingBody.map(row=>row.fuel))],preferred.fuel);
+   const scope=getScope();
+   setOptions(fields.gearbox,scope.gearboxes,preferred.gearbox);
+   fields.power.min=scope.min;
+   fields.power.max=scope.max;
+   if (preferred.power_ch!=null) fields.power.value=preferred.power_ch;
+   else if (resetPower || !fields.power.checkValidity()) fields.power.value=scope.min;
+   $('scope').textContent='Domaine observé : '+scope.min+' à '+scope.max+' ch · '+scope.families+' famille'+(scope.families>1?'s':'')+' proche'+(scope.families>1?'s':'')+'.';
+   $('estimate').textContent='Calculez l’estimation pour ce profil.';
+ }
+
+ function chosenRecord(){
+   return $('version').value === '' ? null : data.records[Number($('version').value)];
+ }
+ function renderReference(){
+   const row=chosenRecord();
+   $('fill').disabled=!row;
+   $('fill-status').textContent='';
+   if (!row) {
+     $('reference').textContent='Aucune version ne correspond à cette recherche.';
+     return;
+   }
+   const a=node('a','Voir la source du tarif ↗');
+   a.href=row.source_url;
+   a.target='_blank';
+   a.rel='noopener noreferrer';
+   const period=row.tariff_period ? ' · Édition '+row.tariff_period : '';
+   const old=row.tariff_period && !row.tariff_period.startsWith('2026') ? ' · Tarif historique' : '';
+   $('reference').replaceChildren(node('div',row.brand+' '+row.model+' · '+row.version),
+     node('strong',mad(row.price_catalogue_mad),'ct-price'),
+     node('p',row.basis+' · '+row.issuer+period+old+' · Relevé le '+row.observed_on.split('-').reverse().join('/'),'ct-caption'),a);
+ }
+ function renderSearch(initial){
+   const words=normalize($('filter').value).trim().split(/\s+/).filter(Boolean);
+   const options=data.records.flatMap((row, index)=>{
+     const label=[row.brand,row.model,row.version,row.model_year,row.fuel].filter(Boolean).join(' · ');
+     return words.every(word=>normalize(label).includes(word)) ? [new Option(label,String(index))] : [];
+   });
+   const select=$('version');
+   const previous=initial ?? select.value;
+   select.replaceChildren(...options);
+   if (options.some(option=>option.value===previous)) select.value=previous;
+   if (!options.length) select.add(new Option('Aucun résultat',''));
+   renderReference();
+ }
+
+ function numericPrediction(row){
+   const x=[Math.log(row.power_ch/100)];
+   for (const [field, values] of Object.entries(data.categories)) {
+     for (const value of values) x.push(Number(row[field]===value));
+   }
+   const model=data.model;
+   if (model.kind==='ridge') return Math.exp(model.coef.reduce((sum,w,i)=>sum+w*x[i],model.intercept));
+   if (model.kind==='forest') {
+     const sum=model.trees.reduce((total,tree)=>{
+       let i=0;
+       while (tree.left[i]!==-1) i=Math.fround(x[tree.feature[i]])<=tree.threshold[i]?tree.left[i]:tree.right[i];
+       return total+tree.value[i];
+     },0);
+     return Math.exp(sum/model.trees.length);
+   }
+   const sum=model.trees.reduce((total,tree)=>{
+     let leaf=0;
+     tree.splits.forEach(([col,border],i)=>{if (Math.fround(x[col])>border) leaf|=(1<<i);});
+     return total+tree.values[leaf];
+   },0);
+   return Math.exp(model.bias+model.scale*sum);
+ }
+ $('form').addEventListener('submit',event=>{
+   event.preventDefault();
+   const scope=getScope();
+   if (!scope || !fields.power.checkValidity()) return;
+   const row=Object.fromEntries(['brand','body','fuel','gearbox'].map(key=>[key,fields[key].value]));
+   row.power_ch=Number(fields.power.value);
+   const estimated=Math.round(numericPrediction(row)/1000)*1000;
+   const note=scope.families===1 ? 'Couverture faible : une seule famille comparable dans l’apprentissage.' :
+     scope.families+' familles comparables dans l’apprentissage.';
+   $('estimate').replaceChildren(node('div','Estimation du prix catalogue avant remise'),
+     node('strong','≈ '+mad(estimated),'ct-price'),node('p',note,'ct-caption'));
+ });
+ for (const field of [fields.brand,fields.body,fields.fuel]) field.addEventListener('change',()=>refreshProfile());
+ for (const field of [fields.gearbox,fields.power]) field.addEventListener('input',()=>$('estimate').textContent='Recalculez pour ce profil.');
+ $('filter').addEventListener('input',()=>renderSearch());
+ $('version').addEventListener('change',renderReference);
+ $('fill').addEventListener('click',()=>{
+   const row=chosenRecord();
+   if (!row) return;
+   const scope=data.scope.find(s=>s.brand===row.brand && s.body===row.body && s.fuel===row.fuel);
+   if (!scope || row.power_ch<scope.min || row.power_ch>scope.max || !scope.gearboxes.includes(row.gearbox)) {
+     $('fill-status').textContent='Ce profil se situe hors du domaine de l’estimateur.';
+     return;
+   }
+   $('fill-status').textContent='';
+   refreshProfile(row);
+   $('submit').focus();
+ });
+ const training=data.training;
+ $('coverage').textContent=training.counts.references+' références documentées · '+training.counts.sample+
+   ' versions dans l’étude 2026 · '+training.counts.brands+' marques modélisées.';
+ $('method').textContent=training.selected+' est sélectionné selon la MAE à poids égal par famille, sur cinq plis appliqués aux '+
+   training.counts.dev+' versions de développement. Le modèle livré est ajusté sur cet ensemble.';
+ for (const [name,score] of Object.entries(training.scores)) {
+   const row=$('scores').insertRow();
+   for (const value of [name,number.format(score.mae),number.format(score.rmse),number.format(score.mae_family)]) {
+     row.insertCell().textContent=value;
+   }
+ }
+ $('test').textContent='Sur '+training.test.n+' versions de '+training.test.families+
+   ' familles réservées, la MAE est de '+mad(training.test.mae)+' et la RMSE de '+mad(training.test.rmse)+
+   '. Ces erreurs décrivent cet échantillon. Elles ne constituent pas un intervalle de confiance pour un véhicule.';
+ const initial=data.records.findIndex(row=>row.model==='Austral'&&row.version.includes('Techno'));
+ renderSearch(initial>=0?String(initial):undefined);
+ refreshProfile(chosenRecord()??{});
+})();
+</script>
