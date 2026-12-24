@@ -5,6 +5,7 @@ import pandas as pd
 from catboost import CatBoostRegressor
 
 ROOT = Path(__file__).resolve().parent
+DATA = ROOT.parents[1] / "data" / "modelisation"
 CAT = ['brand','body_raw','fuel_raw','gearbox_raw']
 BASE = CAT + ['power_ch','fiscal_cv','seats_raw','doors_raw']
 TECH = ['length_mm','width_mm','height_mm','mass_kg','wheelbase_mm','torque_nm','driven','technology']
@@ -13,8 +14,8 @@ EQUIP = ['wheel_in','screen_in','panorama','electric_seats','heated_seats','mass
 TARGET = 'price_showroom_mad'
 
 def evaluate():
-    data = pd.read_csv(ROOT/'enrichi.csv')
-    part = pd.read_csv(ROOT/'partition.csv')
+    data = pd.read_csv(DATA/'enrichi.csv')
+    part = pd.read_csv(DATA/'partition.csv')
     df = data.merge(part,on=['source_id','family'],validate='one_to_one')
     if len(df)!=835 or df.groupby('family').cv_fold.nunique().max()!=1:
         raise ValueError('Partition incohérente')
@@ -55,15 +56,15 @@ def evaluate():
         imp = permutation_importance(models['CatBoost'],test,actual,scoring='neg_mean_absolute_error',random_state=42+fold,n_repeats=5)
         importance.append(pd.Series(imp.importances_mean,index=cols,name=fold))
     scores = pd.DataFrame(scores)
-    scores.to_csv(ROOT/'scores.csv',index=False)
+    scores.to_csv(DATA/'scores.csv',index=False)
     print(scores.groupby('model')[['mae','rmse']].mean())
     table = pd.concat(importance,axis=1)
     table['mean'] = table.mean(axis=1)
     table = table.sort_values('mean',ascending=False)
-    table.to_csv(ROOT/'importance.csv')
+    table.to_csv(DATA/'importance.csv')
     print(table['mean'].head())
     out['abs_error'] = (out.CatBoost-out[TARGET]).abs()
-    out.to_csv(ROOT/'predictions.csv',index=False)
+    out.to_csv(DATA/'predictions.csv',index=False)
     print(out.groupby(out[TARGET]>=1000000).abs_error.agg(['size','mean']))
     print(out.groupby('family').abs_error.sum().nlargest(4))
 if __name__=='__main__':

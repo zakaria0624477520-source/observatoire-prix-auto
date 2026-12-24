@@ -2,7 +2,7 @@
 import sys
 import numpy as np
 import pandas as pd
-from train import ROOT, prepare, fit, cols, TARGET
+from train import DATA, prepare, fit, cols, TARGET
 
 def main():
     df, train = prepare()
@@ -25,8 +25,8 @@ def main():
                                mae=err.abs().mean(),rmse=np.sqrt((err**2).mean())))
     table = pd.DataFrame(scores)
     print(table.round().to_string(index=False))
-    table.to_csv(ROOT/'scores_test_reserve.csv',index=False)
-    result.to_csv(ROOT/'predictions_test_reserve.csv',index=False)
+    table.to_csv(DATA/'scores_test_reserve.csv',index=False)
+    result.to_csv(DATA/'predictions_test_reserve.csv',index=False)
 
 if __name__ == '__main__':
     main()

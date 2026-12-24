@@ -31,6 +31,6 @@ L’interface propose le montant publié lorsqu’une version est documentée et
 
 ## Reproduction
 
-Depuis la racine du dépôt, installer les dépendances de `modelisation/requirements.txt`, puis lancer `python construire.py`. Le constructeur produit une page autonome à partir des CSV suivis et de la configuration de validation. Le site Pages reconstruit cette page à chaque publication.
+Depuis la racine du dépôt, installer les dépendances de `requirements.txt`, puis lancer `python construire.py`. Le constructeur produit une page autonome à partir des CSV suivis et de la configuration de validation. Le site Pages reconstruit cette page à chaque publication.
 
-Pour reproduire l’extraction à partir des captures originales, enregistrer les pages liées sous les noms `porsche.html`, `dacia.pdf` et `renault.pdf`. Exécuter `python modules/catalogue/collecter.py CHEMIN_CAPTURES --date YYYY-MM-DD` en donnant la date réelle de capture. Le script nécessite `pdftotext` et suppose les éditions PGR indiquées. Comparer le résultat aux nouvelles grilles avant de publier.
+Pour reproduire l’extraction à partir des captures originales, enregistrer les pages liées sous les noms `porsche.html`, `dacia.pdf` et `renault.pdf`. Exécuter `python src/collecte/catalogue/collecter.py CHEMIN_CAPTURES --date YYYY-MM-DD` en donnant la date réelle de capture. Le script nécessite `pdftotext` et suppose les éditions PGR indiquées. Comparer le résultat aux nouvelles grilles avant de publier.

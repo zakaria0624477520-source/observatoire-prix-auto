@@ -8,6 +8,7 @@ from lxml import html
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
+DATA = ROOT.parents[1] / "data" / "modelisation"
 NUM = {
     'Longueur': ('length_mm','mm',2300,6300),
     'Largeur': ('width_mm','mm',1200,2600),
@@ -50,9 +51,9 @@ def parse(raw):
     return row
 
 if __name__ == '__main__':
-    data = pd.read_csv(ROOT/'modelisation_showroom.csv')
+    data = pd.read_csv(DATA/'modelisation_showroom.csv')
     with ZipFile(sys.argv[1]) as archive:
         specs = [parse(archive.read(f'2026-12-08/{i}.html')) for i in data.source_id]
     frame = pd.DataFrame(specs)
     print(frame.count(), frame.drive.value_counts().head())
-    pd.concat([data,frame],axis=1).to_csv(ROOT/'enrichi.csv',index=False)
+    pd.concat([data,frame],axis=1).to_csv(DATA/'enrichi.csv',index=False)

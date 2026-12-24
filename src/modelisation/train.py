@@ -5,6 +5,7 @@ import pandas as pd
 from catboost import CatBoostRegressor
 
 ROOT = Path(__file__).resolve().parent
+DATA = ROOT.parents[1] / "data" / "modelisation"
 CAT = ['brand','body_raw','fuel_raw','gearbox_raw']
 BASE = CAT + ['power_ch','fiscal_cv','seats_raw','doors_raw']
 TECH = ['length_mm','width_mm','height_mm','mass_kg','wheelbase_mm','torque_nm','driven','technology']
@@ -13,8 +14,8 @@ EQUIP = ['wheel_in','screen_in','panorama','electric_seats','heated_seats','mass
 TARGET = 'price_showroom_mad'
 
 def prepare():
-    data = pd.read_csv(ROOT/'enrichi.csv')
-    part = pd.read_csv(ROOT/'partition.csv')
+    data = pd.read_csv(DATA/'enrichi.csv')
+    part = pd.read_csv(DATA/'partition.csv')
     df = data.merge(part,on=['source_id','family'],validate='one_to_one')
     if len(df)!=835 or df.groupby('family').cv_fold.nunique().max()!=1:
         raise ValueError('Partition incohérente')
@@ -37,7 +38,7 @@ def fit(d,loss):
 
 if __name__=='__main__':
     df,t=prepare()
-    p=pd.read_csv(ROOT/'predictions.csv')
+    p=pd.read_csv(DATA/'predictions.csv')
     assert (p.source_id.values==t.source_id.values).all()
     for k in range(5):
         v=t.cv_fold==k
@@ -45,4 +46,4 @@ if __name__=='__main__':
     for name in ['CatBoost','RMSE']:
         e=(p[name]-p[TARGET]).abs()
         print(name,e.groupby(p.cv_fold).mean().mean(),e.groupby(p[TARGET]>=1e6).mean())
-    p.to_csv(ROOT/'loss.csv',index=False)
+    p.to_csv(DATA/'loss.csv',index=False)

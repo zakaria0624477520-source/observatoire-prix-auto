@@ -8,6 +8,7 @@ import pandas as pd
 from catboost import CatBoostRegressor, Pool
 
 from train import ROOT, prepare, fit, cols, nums, cats
+UI = ROOT.parents[1] / "app" / "modelisation"
 
 def export():
     df,train=prepare()
@@ -46,11 +47,11 @@ def export():
 if __name__=='__main__':
     (ROOT/'check.json').write_text(export(),encoding='utf8')
     import sys
-    def read(name):
-        return (ROOT/name).read_text(encoding='utf8')
+    def read(name, folder=ROOT):
+        return (folder/name).read_text(encoding='utf8')
     original=Path(sys.argv[1]).read_text(encoding='utf8')
     prefix=original[:original.rindex('</html>')]
     panel=read('validation.html')
     data=json.dumps(json.loads(read('check.json'))['data'],ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-    page=prefix+read('panel.html')+panel+'</section><script>\n'+read('predire.js')+'\n(()=>{const data='+data+';\n'+read('form.js')+'\n})();</script></html>'
+    page=prefix+read('panel.html',UI)+panel+'</section><script>\n'+read('predire.js',UI)+'\n(()=>{const data='+data+';\n'+read('form.js',UI)+'\n})();</script></html>'
     (ROOT/'index.html').write_text(page,encoding='utf8')

@@ -8,10 +8,11 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
+DATA = ROOT.parents[1] / "data" / "comparateur"
 
 
 def rows(name):
-    with (ROOT / name).open(encoding="utf-8-sig", newline="") as stream:
+    with (DATA / name).open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream, delimiter=";"))
 
 
@@ -25,7 +26,7 @@ def build():
             raise ValueError("Conversion incohérente")
         if r["currency"] == "EUR" and not (r["fx_rate_date"] and r["fx_source"]):
             raise ValueError("Taux incomplet")
-    with closing(sqlite3.connect((ROOT / "preparation_ma.sqlite").as_uri()+"?mode=ro", uri=True)) as db:
+    with closing(sqlite3.connect((DATA / "preparation_ma.sqlite").as_uri()+"?mode=ro", uri=True)) as db:
         db.row_factory = sqlite3.Row
         listings = [dict(r) for r in db.execute("""SELECT source,source_id,observed_on,source_url,
           brand_key,model_key,version_raw,fuel,base_mad,promo_mad FROM listing

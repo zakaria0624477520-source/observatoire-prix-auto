@@ -7,10 +7,11 @@ from pathlib import Path
 from sys import argv
 
 ROOT = Path(__file__).resolve().parent
+DATA = ROOT.parents[1] / "data" / "historique"
 
 
 def read_rows(name):
-    with (ROOT/name).open(encoding="utf-8-sig",newline="") as stream:
+    with (DATA/name).open(encoding="utf-8-sig",newline="") as stream:
         return list(csv.DictReader(stream,delimiter=";"))
 
 
@@ -18,7 +19,7 @@ def observations():
     catalogue = {(r["marque"],r["code_modele"],r["code_version"]):r
                  for r in read_rows("versions_constructeurs.csv")}
     tracked_rows = []
-    for page in json.loads((ROOT/"dacia_20261206_172114_631535.json").read_text(encoding="utf-8-sig")):
+    for page in json.loads((DATA/"dacia_20261206_172114_631535.json").read_text(encoding="utf-8-sig")):
         for offer in page.get("offers",[]):
             key = ("dacia",page["model_code"],offer["manufacturer_version_code"])
             latest = catalogue[key]
@@ -31,7 +32,7 @@ def observations():
                 tracked_rows.append(row)
                 yield row
     names = {r["identifiant"]:r["version"] for r in tracked_rows}
-    for path in sorted(ROOT.glob("releve_dacia_*.csv")):
+    for path in sorted(DATA.glob("releve_dacia_*.csv")):
         for r in read_rows(path.name):
             if r["statut"] != "observe":
                 continue
@@ -55,7 +56,7 @@ def main():
         date.fromisoformat(row["date_releve"])
         if Decimal(row["montant_mad"])<=0 or not row["url"].startswith("https://"):
             raise ValueError(row)
-    with (ROOT/"historique_prix.csv").open("w",newline="",encoding="utf-8-sig") as stream:
+    with (DATA/"historique_prix.csv").open("w",newline="",encoding="utf-8-sig") as stream:
         writer=csv.DictWriter(stream,fieldnames=rows[0],delimiter=";")
         writer.writeheader()
         writer.writerows(rows)

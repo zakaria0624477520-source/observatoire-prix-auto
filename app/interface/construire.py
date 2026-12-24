@@ -13,11 +13,11 @@ def rows(path, delimiter=";"):
         return list(csv.DictReader(stream, delimiter=delimiter))
 
 
-def counts(modules):
-    tariff_rows = rows(modules / "catalogue" / "tarifs_catalogue.csv", ",")
-    dealer_rows = rows(modules / "reseau" / "concessions_maroc.csv")
-    history_rows = rows(modules / "historique" / "historique_prix.csv")
-    comparison = modules / "comparateur"
+def counts(data):
+    tariff_rows = rows(data / "catalogue" / "tarifs_catalogue.csv", ",")
+    dealer_rows = rows(data / "reseau" / "concessions_maroc.csv")
+    history_rows = rows(data / "historique" / "historique_prix.csv")
+    comparison = data / "comparateur"
     comparison_rows = rows(comparison / "comparaisons.csv") + rows(comparison / "comparaison_austral_ma_fr_es.csv")
     comparison_versions = {r["comparison_id"] for r in comparison_rows}
     return {
@@ -40,7 +40,7 @@ def build(source, target):
     page = page.replace("<header>", cover + "<header>", 1)
     css = (ROOT / "theme.css").read_text(encoding="utf-8")
     template = (ROOT / "vue.html").read_text(encoding="utf-8")
-    stats = json.dumps(counts(source.parent / "modules"), ensure_ascii=False)
+    stats = json.dumps(counts(source.parent / "data"), ensure_ascii=False)
     script = (ROOT / "interface.js").read_text(encoding="utf-8").replace("__OBSERVATORY_STATS__", stats)
     before, ending, after = page.rpartition("</html>")
     if not ending or 'id="priceCatalogue"' not in before:

@@ -1,5 +1,5 @@
-const {data:d,expected}=require('./check.json')
-const predict=new Function(require('fs').readFileSync('predire.js','utf8')+';return predictShowroom')()
+const {data:d,expected}=require('../../src/modelisation/check.json')
+const predict=new Function(require('fs').readFileSync(require('path').join(__dirname,'predire.js'),'utf8')+';return predictShowroom')()
 const errs=d.examples.map((r,i)=>Math.abs(expected[i]-predict(d,d.num.map(k=>r[k]??NaN),d.cat.map(k=>r[k]))))
 console.log(errs.length,Math.max(...errs),errs.filter(v=>v>.01).length)
 if(!(Math.max(...errs)<.01))process.exit(1)
