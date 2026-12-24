@@ -54,7 +54,9 @@
   brand.href='#accueil';
   const brandName=element('span','obs-brand-title','Observatoire');
   brandName.append(element('small','','Prix automobiles'));
-  brand.append(element('span','obs-monogram','OA'),brandName);
+  const brandLogo=element('span','obs-monogram');
+  brandLogo.innerHTML=__OBSERVATORY_LOGO__;
+  brand.append(brandLogo,brandName);
   brand.firstElementChild.setAttribute('aria-hidden','true');
   header.querySelector('.logo').replaceWith(brand);
   const aside=element('div','obs-sidebar-footer');

@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 import sys
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 
@@ -41,7 +42,11 @@ def build(source, target):
     css = (ROOT / "theme.css").read_text(encoding="utf-8")
     template = (ROOT / "vue.html").read_text(encoding="utf-8")
     stats = json.dumps(counts(source.parent / "data"), ensure_ascii=False)
-    script = (ROOT / "interface.js").read_text(encoding="utf-8").replace("__OBSERVATORY_STATS__", stats)
+    logo = (ROOT / "logo.svg").read_text(encoding="utf-8").strip()
+    favicon = '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,' + quote(logo, safe="") + '">'
+    if "</head>" in page:
+        page = page.replace("</head>", favicon + "</head>", 1)
+    script = (ROOT / "interface.js").read_text(encoding="utf-8").replace("__OBSERVATORY_STATS__", stats).replace("__OBSERVATORY_LOGO__", json.dumps(logo, ensure_ascii=False))
     before, ending, after = page.rpartition("</html>")
     if not ending or 'id="priceCatalogue"' not in before:
         raise ValueError("La page source doit contenir le catalogue")
