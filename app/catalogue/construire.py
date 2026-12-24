@@ -15,6 +15,7 @@ from sklearn.linear_model import Ridge
 from sklearn.model_selection import GroupKFold
 
 ROOT = Path(__file__).resolve().parent
+DATA = ROOT.parents[1] / "data" / "catalogue"
 CATEGORIES = ["brand", "body", "fuel", "gearbox"]
 TARGET = "price_catalogue_mad"
 HOLDOUT = {"Dacia/Logan", "Renault/Captur", "Porsche/Macan"}
@@ -77,7 +78,7 @@ def browser_model(model):
 
 
 def experiment():
-    records = pd.read_csv(ROOT/"tarifs_catalogue.csv",keep_default_na=False)
+    records = pd.read_csv(DATA/"tarifs_catalogue.csv",keep_default_na=False)
     assert (records[TARGET] > 0).all() and (records.power_ch > 0).all()
     assert records.source_url.str.startswith("https://").all()
     assert records.sha256.str.fullmatch(r"[0-9a-f]{64}").all()

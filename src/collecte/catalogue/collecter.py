@@ -13,6 +13,7 @@ from pathlib import Path
 from lxml import html
 
 ROOT = Path(__file__).resolve().parent
+DATA = ROOT.parents[2] / "data" / "catalogue"
 PORSCHE = "https://www.porsche.com/middle-east/fr/_morocco_/models/"
 PGR = {
     "Dacia": "https://umtrte.com/resources/view/18/",
@@ -122,13 +123,13 @@ def collect(source: Path, observed: str):
     for brand in PGR:
         rows.extend(pgr_rows(source/f"{brand.lower()}.pdf", brand, observed))
     # Vérification manuelle de l'édition, de la ligne de prix et des caractéristiques.
-    with (ROOT/"tarifs_brochures.csv").open(encoding="utf-8", newline="") as stream:
+    with (DATA/"tarifs_brochures.csv").open(encoding="utf-8", newline="") as stream:
         rows.extend(csv.DictReader(stream))
     rows.sort(key=lambda x:(x["brand"], x["model"], x["version"]))
     counts=Counter((r["brand"],r["model"],r["version"],r["model_year"],r["fuel"]) for r in rows)
     if max(counts.values()) != 1:
         raise ValueError([k for k,n in counts.items() if n>1])
-    with (ROOT/"tarifs_catalogue.csv").open("w", encoding="utf-8", newline="") as stream:
+    with (DATA/"tarifs_catalogue.csv").open("w", encoding="utf-8", newline="") as stream:
         writer=csv.DictWriter(stream, fieldnames=rows[0].keys())
         writer.writeheader()
         writer.writerows(rows)

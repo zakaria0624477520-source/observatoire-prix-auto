@@ -6,17 +6,18 @@ from pathlib import Path
 from sys import argv
 
 ROOT = Path(__file__).resolve().parent
+DATA = ROOT.parents[1] / "data" / "reseau"
 DATE = "2026-12-10"  # date de collecte des deux captures fournies
 
 
 def locations():
     """Lire les champs géographiques extraits des annuaires Toyota et Geely."""
-    return json.loads((ROOT / "points_constructeurs.json").read_text(encoding="utf-8"))
+    return json.loads((DATA / "points_constructeurs.json").read_text(encoding="utf-8"))
 
 
 def build(source):
     rows = [dict(row, source_coordonnees=row["source"]) for row in locations()]
-    with (ROOT/"reseau_complementaire.csv").open(encoding="utf-8", newline="") as stream:
+    with (DATA/"reseau_complementaire.csv").open(encoding="utf-8", newline="") as stream:
         for extra in csv.DictReader(stream, delimiter=";"):
             if extra["statut"] == "affiche":
                 extra["latitude"], extra["longitude"] = map(float, (extra["latitude"], extra["longitude"]))
@@ -27,7 +28,7 @@ def build(source):
             rows.append(dict(extra, date_observation="2026-12-12"))
     if len({(r["marque"],r["nom"],r["adresse"]) for r in rows}) != len(rows):
         raise ValueError("Identifiant de site dupliqué")
-    with (ROOT/"concessions_maroc.csv").open("w",encoding="utf-8-sig",newline="") as stream:
+    with (DATA/"concessions_maroc.csv").open("w",encoding="utf-8-sig",newline="") as stream:
         writer=csv.DictWriter(stream,fieldnames=rows[0],delimiter=";")
         writer.writeheader()
         writer.writerows(rows)

@@ -5,11 +5,12 @@ import pandas as pd
 import sys
 
 root = Path(__file__).resolve().parent
+data = root.parents[1] / "data" / "modelisation"
 
 def fmt(x):
     return f'{x:,.0f}'.replace(',',' ')
-scores = pd.read_csv(root/'scores.csv').groupby('model')[['mae','rmse']].mean()
-df = pd.read_csv(root/'predictions.csv')
+scores = pd.read_csv(data/'scores.csv').groupby('model')[['mae','rmse']].mean()
+df = pd.read_csv(data/'predictions.csv')
 view = '''<details id="validation28" class="panel detail" style="margin:20px 0">
 <summary style="cursor:pointer;font-size:18px"><b>Expérience à 28 variables · Validation croisée</b></summary>
 <p>Cette expérience utilise 642 fiches de 224 familles, réparties en cinq plis. Les prix sont ceux du showroom. Aucun nouveau test indépendant.</p>
