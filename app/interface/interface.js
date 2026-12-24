@@ -3,8 +3,8 @@
   const routes = [
     {key:'accueil', label:'Vue d’ensemble', icon:'⌂', section:'obsHome'},
     {key:'comparateur', label:'Carte des prix', name:'Comparaison internationale', icon:'◉', section:'intl'},
-    {key:'marche-marocain', label:'Marché marocain', icon:'▤', section:'catalog'},
-    {key:'rapprochements', label:'Rapprochements', icon:'⇄', section:'catalog'},
+    {key:'marche-marocain', label:'Marché marocain', icon:'▤', section:'catalog', hidden:true},
+    {key:'rapprochements', label:'Rapprochements', icon:'⇄', section:'catalog', hidden:true},
     {key:'concessions', label:'Concessions', icon:'⌖', section:'dealerView'},
     {key:'historique', label:'Historique', icon:'◷', section:'priceHistory'},
     {key:'prix-showroom', label:'Prix showroom', icon:'∼', section:'estimation'},
@@ -117,7 +117,7 @@
 
   const active = {key:null};
   function open(key, updateUrl=true, moveToTop=true) {
-    const route = routes.find(item=>item.key===key) || routes[0];
+    const route = routes.find(item=>item.key===key && !item.hidden) || routes[0];
     const index=routes.indexOf(route);
     if (active.key!==route.key) {
       for (const section of pages) choose(section).hidden=section!==route.section;
@@ -139,6 +139,13 @@
 
   routes.forEach((route,index)=>{
     const button=buttons[index];
+    if (route.hidden) {
+      button.hidden=true;
+      button.disabled=true;
+      button.tabIndex=-1;
+      button.setAttribute('aria-hidden','true');
+      return;
+    }
     button.type='button';
     button.classList.add('obs-nav-button');
     if (['comparateur','concessions','prix-showroom'].includes(route.key)) button.classList.add('obs-nav-break');
