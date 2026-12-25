@@ -144,7 +144,7 @@ def experiment():
     validation = {"counts":{"references":len(records),"sample":len(sample),
                             "brands":int(sample.brand.nunique()),"families":int(sample.family.nunique()),
                             "dev":len(dev),"test":len(test)},
-                  "scores":scores,"selected":selected,"test":test_scores,
+                  "scores":{k:v for k,v in scores.items() if k!="Random Forest"},"selected":selected,"test":test_scores,
                   "test_by_family":test_by_family,"importance":perm}
     payload = {"records":records.drop(columns=["sha256","document_url"]).to_dict("records"),
                "training":validation,"categories":categories,"scope":scope,"model":browser_model(fitted)}

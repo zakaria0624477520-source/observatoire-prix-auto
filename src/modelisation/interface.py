@@ -16,7 +16,9 @@ view = '''<details id="validation28" class="panel detail" style="margin:20px 0">
 <p>Cette expérience utilise 642 fiches de 224 familles, réparties en cinq plis. Les prix sont ceux du showroom. Aucun nouveau test indépendant.</p>
 <h3>MAE et RMSE moyennes en MAD</h3>'''
 for name,row in scores.iterrows():
-    view += f'<div class="line"><b>{name.replace("RF","Random Forest")}</b><span>{fmt(row.mae)} / {fmt(row.rmse)}</span></div>'
+    if name == "RF":
+        continue
+    view += f'<div class="line"><b>{name}</b><span>{fmt(row.mae)} / {fmt(row.rmse)}</span></div>'
 view += '<h3>CatBoost · Erreurs selon le prix observé</h3>'
 for label,part in [('Sous 1 million MAD',df[df.price_showroom_mad<1e6]),('Dès 1 million MAD',df[df.price_showroom_mad>=1e6])]:
     view += f'<p>{label} · {len(part)} fiches · erreur absolue moyenne de <b>{fmt(part.abs_error.mean())} MAD</b></p>'
