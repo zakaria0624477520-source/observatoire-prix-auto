@@ -2,7 +2,7 @@
  btn.textContent='Prix showroom';btn.setAttribute('aria-pressed','false');document.querySelector('main').insertBefore(view,document.querySelector('footer'));
  for(const other of nav.children)other.addEventListener('click',()=>{view.hidden=true;btn.setAttribute('aria-pressed','false')});
  nav.append(btn);btn.onclick=()=>{
-  for(const id of ['intl','catalog','dealerView','priceHistory'])document.getElementById(id).hidden=true;
+  for(const id of ['intl','dealerView'])document.getElementById(id).hidden=true;
   view.hidden=false;for(const other of nav.children)other.setAttribute('aria-pressed',String(other===btn))
  };
 const names=['Marque','Carrosserie','Carburant','Boîte','Puissance (ch)','CV fiscaux','Places','Portes','Longueur (mm)','Largeur (mm)','Hauteur (mm)','Masse à vide (kg)','Empattement (mm)','Couple (Nm)','Roues motrices','Technologie','Jantes (pouces)','Écran (pouces)','Toit panoramique','Sièges électriques','Sièges chauffants','Sièges massants','Accès mains libres','Cockpit digital','Caméras 360°','Angle mort','Maintien de voie','Affichage tête haute'];

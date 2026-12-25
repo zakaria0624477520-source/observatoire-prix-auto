@@ -15,8 +15,7 @@ observatoire-prix-auto/
 ├── docs/                         # Rapport PDF et guide de soutenance
 ├── data/                         # Jeux de données structurés (CSV, SQLite, JSON)
 │   ├── catalogue/                # Tarifs catalogue Maroc (PGR, Porsche, brochures)
-│   ├── comparateur/              # Relevés MA / FR / ES et base portails SQLite
-│   ├── historique/               # Séries temporelles de prix observés
+│   ├── comparateur/              # Relevés de comparaison MA / FR / ES
 │   ├── modelisation/             # Jeu enrichi, partition, scores et prédictions
 │   ├── reseau/                   # Données des concessions au Maroc
 │   └── suivi_dacia/              # Relevés datés Dacia
@@ -30,7 +29,6 @@ observatoire-prix-auto/
 ├── app/                          # Sources et assets de l'application web
 │   ├── catalogue/                # Vue Prix catalogue
 │   ├── comparateur/              # Vue Comparaison internationale
-│   ├── historique/               # Vue Historique des prix
 │   ├── interface/                # Interface commune et thème
 │   ├── modelisation/             # Estimateur showroom embarqué (JS/HTML)
 │   └── reseau/                   # Carte des concessions et Leaflet
@@ -54,7 +52,7 @@ Le lot initial couvre les Dacia Sandero et Bigster ainsi que les Renault Austral
 ## Démonstration en trois étapes
 
 1. **Carte des prix** — Sélectionner l’Austral Techno puis la France. Le prix publié de 43 400 € correspond à 478 307,06 MAD au taux du 9 décembre 2026. Le prix marocain de 360 000 MAD sert de référence. Vérifier les conditions et les équipements dans le panneau du pays.
-2. **Concessions et historique** — Filtrer les points de vente par marque. Dans l’historique, choisir une version et consulter la date et la provenance de chaque relevé.
+2. **Concessions** — Filtrer les points de vente par marque.
 3. **Prix catalogue** — Chercher « Austral Techno », relever le tarif public TTC avant remise du barème PGR, puis reprendre les caractéristiques et calculer l’estimation pour comparer les deux montants.
 
 ## Données et méthode
@@ -62,9 +60,8 @@ Le lot initial couvre les Dacia Sandero et Bigster ainsi que les Renault Austral
 | Ressource | Contenu |
 |---|---|
 | [Collecte](src/collecte/) | Scripts Python pour les portails Moteur.ma et Wandaloo |
-| [Comparateur](data/comparateur/) | 2 111 fiches de portails dans SQLite, 165 rapprochements candidats et relevés internationaux en CSV |
+| [Comparateur](data/comparateur/) | Relevés internationaux Maroc / France / Espagne en CSV |
 | [Réseau](app/reseau/) | 100 fiches, 17 marques, fond de carte et bibliothèque Leaflet |
-| [Historique](data/historique/) | 47 observations pour 14 versions |
 | [Données du modèle](data/modelisation/enrichi.csv) | 835 fiches marocaines, caractéristiques, URL et empreintes des captures |
 | [Partition](data/modelisation/partition.csv) | 642 lignes de développement et 193 lignes réservées, regroupées par famille |
 

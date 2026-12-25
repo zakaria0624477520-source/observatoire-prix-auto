@@ -3,10 +3,7 @@
   const routes = [
     {key:'accueil', label:'Vue d’ensemble', icon:'⌂', section:'obsHome'},
     {key:'comparateur', label:'Carte des prix', name:'Comparaison internationale', icon:'◉', section:'intl'},
-    {key:'marche-marocain', label:'Marché marocain', icon:'▤', section:'catalog'},
-    {key:'rapprochements', label:'Rapprochements', icon:'⇄', section:'catalog'},
     {key:'concessions', label:'Concessions', icon:'⌖', section:'dealerView'},
-    {key:'historique', label:'Historique', icon:'◷', section:'priceHistory'},
     {key:'prix-showroom', label:'Prix showroom', icon:'∼', section:'estimation'},
     {key:'prix-catalogue', label:'Prix catalogue', icon:'≋', section:'priceCatalogue'},
   ];

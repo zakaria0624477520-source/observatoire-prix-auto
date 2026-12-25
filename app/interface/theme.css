@@ -219,7 +219,7 @@
 .obs-atlas-caption small { display:block;color:#d3dff5;font-size:10px;margin-top:3px; }
 .obs-stats {
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:12px;
   margin:15px 0 18px;
 }
@@ -393,7 +393,7 @@
   .obs-atlas img { object-position:51% 51%; }
   .obs-atlas::after { background:linear-gradient(#122342,#12234240 28%,#12234260 80%); }
   .obs-atlas-caption { right:12px;bottom:10px; }
-  .obs-stats { grid-template-columns:1fr 1fr;gap:7px;margin:9px 0 12px; }
+  .obs-stats { grid-template-columns:1fr;gap:7px;margin:9px 0 12px; }
   .obs-stats button { padding:10px 11px;gap:6px; }
   .obs-stat-label { font-size:11px; }
   .obs-stats strong { font-size:25px; }

@@ -17,8 +17,8 @@ body{background:#f5f7f9;color:#132f40}b.logo{font-size:20px}
 #markets span{font-size:13px;float:right}
 #intl .detail{padding:20px}
 @media(max-width:680px){#markets{grid-template-columns:1fr;gap:6px}#markets button{padding:9px 12px}#markets strong{display:inline;margin-left:10px;font-size:15px}#markets i{display:none}header{padding:12px}nav button{padding:7px;font-size:12px}}
-.filters label{min-width:0;max-width:100%}#historyVersion{width:100%}</style>
-<header><b class="logo">Observatoire automobile</b><nav><button aria-pressed="true">Carte des prix</button><button aria-pressed="false">Marché marocain</button><button aria-pressed="false">Rapprochements</button></nav></header>
+.filters label{min-width:0;max-width:100%}</style>
+<header><b class="logo">Observatoire automobile</b><nav><button aria-pressed="true">Carte des prix</button></nav></header>
 <main><section id="intl"><div class="eyebrow" id="intlDate">COMPARAISON INTERNATIONALE · 01 DÉC. 2026</div><h1 id="intlTitle">Dacia Sandero Essential TCe 100</h1><div class="filters"><label>Version <select id="compareVersion"><option value="sandero">Dacia Sandero Essential TCe 100</option></select></label></div>
 <p class="muted">34 versions · 10 modèles · 5 marques · Sélectionnez un pays pour consulter les conditions et la source.</p>
 <div id="markets" aria-label="Prix par pays"></div><div class="grid"><div class="panel map" id="map"><svg viewBox="0 0 600 598" preserveAspectRatio="none" aria-hidden="true"></svg><small>Repères nationaux · Fond Natural Earth 1:50m</small></div>
@@ -26,13 +26,9 @@ body{background:#f5f7f9;color:#132f40}b.logo{font-size:20px}
 <div class="note" id="intlNote">Comparaison indicative. La climatisation diffère selon le marché et certains frais restent inconnus. Les écarts affichés concernent les prix publiés.</div>
 <label id="acLabel"><input type="checkbox" id="ac"> Simuler la climatisation en France (+900 €)</label><small id="scenario"></small></div></div>
 <p id="fx"></p></section>
-<section id="catalog" hidden><div class="eyebrow">MAROC · 08 DÉC. 2026</div><h1 id="title"></h1><p id="intro"></p>
-<div class="filters"><input type="search" id="q" placeholder="Marque, modèle ou version…" aria-label="Recherche"><select id="brand" aria-label="Marque"></select><select id="filter" aria-label="Filtre"></select><label id="promoLabel"><input type="checkbox" id="promo"> Avec promotion</label></div>
-<div class="panel"><div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div><div class="pages"><span id="count" aria-live="polite"></span><button id="prev">Précédent</button><button id="next">Suivant</button></div></div>
-<div class="note">Les prix showroom et publics restent à vérifier auprès des constructeurs. Une case vide (—) signale une donnée absente. Les promotions sont présentées séparément.</div></section>
 <footer><small>EHTP · GIS 2026 &nbsp; / &nbsp; Bensaid Zakaria &amp; Bouziane Youness</small></footer></main>
 <script>
-const [sanderoMarkets,list,pairs,paths,extras]=__DATA__;
+const [sanderoMarkets,paths,extras]=__DATA__;
 let markets=sanderoMarkets;
 const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:2}), money=n=>n?fmt(n)+' MAD':'—';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -152,29 +148,9 @@ $('compareVersion').onchange=()=>{
 };
 $('intlNote').textContent='Comparaison indicative. Climatisation différente. Les captures des 9 et 10 décembre indiquent une boîte manuelle 5 rapports au Maroc et 6 en France/Espagne. Frais inconnus.';
 renderMap();
-let mode=0,page=0;
-const labels={same_amount:'Même promotion',neither_reported:'Aucune signalée',different_amount:'Montants différents',one_source_only:'Une seule source'};
-const options=items=>Object.entries(items).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('');
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-function render(){
- const match=mode===2,q=norm($('q').value),brand=$('brand').value,f=$('filter').value;
- const rows=(match?pairs:list).filter(r=>(!brand||(r.brand_key||r.brand)===brand)&&(!f||(match?r.promotion_comparison:r.source)===f)&&(match||!$('promo').checked||r.promo_mad)&&norm([r.brand_key||r.brand,r.model_key||r.model,r.version_raw||r.version_moteur,r.version_wandaloo||''].join(' ')).includes(q));
- const start=page*15;
- $('head').innerHTML='<tr>'+(match?['Version','Prix commun','Promo Moteur','Promo Wandaloo','Comparaison','Sources']:['Version','Source','Carburant','Showroom / public','Promotion']).map(s=>'<th>'+s+'</th>').join('')+'</tr>';
- $('body').innerHTML=rows.slice(start,start+15).map(r=>{
- const v='<b style="text-transform:capitalize">'+esc((r.brand_key||r.brand)+' '+(r.model_key||r.model))+'</b><small>'+esc(r.version_raw||r.version_moteur)+'</small>';
- return '<tr>'+(match?[v,money(r.showroom_mad),money(r.moteur_discounted_mad),money(r.wandaloo_promo_mad),labels[r.promotion_comparison],link(r.moteur_url,'M #'+r.moteur_id)+' · '+link(r.wandaloo_url,'W #'+r.wandaloo_id)]:[v,link(r.source_url,r.source+' #'+r.source_id),esc(r.fuel||'—'),money(r.base_mad),money(r.promo_mad)]).map(s=>'<td>'+s+'</td>').join('')+'</tr>'
- }).join('');
- $('count').textContent=rows.length?(start+1)+'–'+Math.min(start+15,rows.length)+' sur '+fmt(rows.length):'Aucun résultat';$('prev').disabled=!page;$('next').disabled=start+15>=rows.length
-}
-function reset(){page=0;render()}
-document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{
- mode=i;document.querySelectorAll('nav button').forEach(el=>el.setAttribute('aria-pressed',el===b));$('intl').hidden=!!i;$('catalog').hidden=!i;if(!i)return;
- const m=i===2;$('title').textContent=m?pairs.length+' rapprochements à vérifier':fmt(list.length)+' annonces au Maroc';
- $('intro').textContent=m?'Même prix de base et caractéristiques concordantes. Les deux promotions restent visibles pour chaque paire.':'1 144 annonces Moteur.ma et 967 annonces Wandaloo. Une version peut apparaître sur les deux sites.';
- $('brand').innerHTML=options({'':'Toutes les marques',...Object.fromEntries([...new Set((m?pairs:list).map(r=>r.brand_key||r.brand))].sort().map(x=>[x,x.toUpperCase()]))});
- $('filter').innerHTML=options(m?{'':'Toutes les promotions',...labels}:{'':'Toutes les sources',moteur:'Moteur.ma',wandaloo:'Wandaloo'});$('promoLabel').hidden=m;$('promo').checked=false;$('q').value='';reset()
-});
-for(const k of ['q','brand','filter','promo'])$(k).oninput=reset;
-$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+const intlBtn=document.querySelector('nav button');
+intlBtn.onclick=()=>{
+ $('intl').hidden=false;
+ for(const el of document.querySelectorAll('nav button'))el.setAttribute('aria-pressed',String(el===intlBtn));
+};
 </script></html>

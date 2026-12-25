@@ -20,7 +20,6 @@ def main():
         for module, script, output in [
             ("comparateur", "construire.py", "Observatoire.html"),
             ("reseau", "construire_reseau.py", "Observatoire_reseau.html"),
-            ("historique", "construire.py", "Observatoire_historique.html"),
         ]:
             directory = tmp / "app" / module
             args = [sys.executable, "-X", "utf8", str(directory / script)]

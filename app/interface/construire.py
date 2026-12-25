@@ -17,7 +17,6 @@ def rows(path, delimiter=";"):
 def counts(data):
     tariff_rows = rows(data / "catalogue" / "tarifs_catalogue.csv", ",")
     dealer_rows = rows(data / "reseau" / "concessions_maroc.csv")
-    history_rows = rows(data / "historique" / "historique_prix.csv")
     comparison = data / "comparateur"
     comparison_rows = rows(comparison / "comparaisons.csv") + rows(comparison / "comparaison_austral_ma_fr_es.csv")
     comparison_versions = {r["comparison_id"] for r in comparison_rows}
@@ -25,7 +24,6 @@ def counts(data):
         "tarifs": {"count":len(tariff_rows), "detail":f'{len({r["brand"] for r in tariff_rows})} marques documentées'},
         "versions": {"count":len(comparison_versions) + 1, "detail":"Maroc, France et Espagne"},
         "concessions": {"count":len(dealer_rows), "detail":f'{len({r["marque"] for r in dealer_rows})} marques au Maroc'},
-        "historique": {"count":len(history_rows), "detail":f'{len({r["identifiant"] for r in history_rows})} versions suivies'},
     }
 
 

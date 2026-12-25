@@ -1,4 +1,4 @@
-"""Ajouter la carte aux trois vues de l'Observatoire de décembre 2026."""
+"""Ajouter la carte des concessions à l'Observatoire de décembre 2026."""
 import csv
 import json
 import re
@@ -37,7 +37,7 @@ def build(source):
         page=page.replace(token,(ROOT/filename).read_text(encoding="utf-8"))
     page=page.replace("SITE_DATA",json.dumps(rows).replace("<",r"\u003c"))
     original=source.read_text(encoding="utf-8")
-    if original.count("</html>")!=1 or 'id="dealerView"' in original or 'id="catalog"' not in original:
+    if original.count("</html>")!=1 or 'id="dealerView"' in original or 'id="intl"' not in original:
         raise ValueError("Choisir le fichier Observatoire.html de la comparaison Sandero")
     (ROOT/"Observatoire_reseau.html").write_text(original.replace("</html>",page+"</html>"),encoding="utf-8")
 

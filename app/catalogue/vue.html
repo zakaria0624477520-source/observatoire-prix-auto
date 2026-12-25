@@ -58,7 +58,7 @@
     </div>
     <p id="ct-test"></p>
     <p class="ct-caption">Le prix public TTC des barèmes Renault et Dacia est relevé dans la colonne qui précède la remise PGR. Pour Porsche, la source affiche le prix client conseillé de base. Les brochures anciennes restent consultables à titre historique. Cet échantillon couvre peu de marques et privilégie certaines gammes. Les modèles sont évalués par famille pour éviter de valider sur une finition proche déjà vue à l’entraînement.</p>
-    <p><a href="https://github.com/zakaria0624477520-source/observatoire-prix-auto/tree/main/modules/catalogue">Jeu de données, méthode et scripts</a></p>
+    <p><a href="https://github.com/zakaria0624477520-source/observatoire-prix-auto/tree/main/app/catalogue">Jeu de données, méthode et scripts</a></p>
   </details>
 </section>
 <script>
@@ -76,7 +76,7 @@
  });
  nav.append(tab);
  tab.addEventListener('click',()=>{
-   for (const id of ['intl','catalog','dealerView','priceHistory','estimation']) {
+   for (const id of ['intl','dealerView','estimation']) {
      const section=document.getElementById(id);
      if (section) section.hidden=true;
    }

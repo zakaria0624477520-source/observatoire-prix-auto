@@ -274,7 +274,7 @@ for(const el of view.querySelectorAll('.dClear'))el.onclick=()=>{search.value=se
 $('dealerReset').onclick=()=>{activate(null);fit()};
 select.onchange=city.onchange=search.oninput=render;
 button.onclick=()=>{
- $('intl').hidden=$('catalog').hidden=true;view.hidden=false;
+ $('intl').hidden=true;view.hidden=false;
  for(const el of nav.children)el.setAttribute('aria-pressed',String(el===button));render();
 };
 new ResizeObserver(()=>{if(!view.hidden)fit()}).observe($('dealerMap'));
