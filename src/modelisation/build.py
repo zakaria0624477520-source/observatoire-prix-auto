@@ -51,7 +51,6 @@ if __name__=='__main__':
         return (folder/name).read_text(encoding='utf8')
     original=Path(sys.argv[1]).read_text(encoding='utf8')
     prefix=original[:original.rindex('</html>')]
-    panel=read('validation.html')
     data=json.dumps(json.loads(read('check.json'))['data'],ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-    page=prefix+read('panel.html',UI)+panel+'</section><script>\n'+read('predire.js',UI)+'\n(()=>{const data='+data+';\n'+read('form.js',UI)+'\n})();</script></html>'
+    page=prefix+read('panel.html',UI)+'</section><script>\n'+read('predire.js',UI)+'\n(()=>{const data='+data+';\n'+read('form.js',UI)+'\n})();</script></html>'
     (ROOT/'index.html').write_text(page,encoding='utf8')

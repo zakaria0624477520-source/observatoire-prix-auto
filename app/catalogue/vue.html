@@ -50,16 +50,6 @@
       <p class="ct-small">Les finitions ayant les mêmes caractéristiques d’entrée reçoivent la même estimation. Consultez le tarif publié quand votre version est disponible.</p>
     </section>
   </div>
-  <details class="panel detail ct-card">
-    <summary>Sources, validation et limites du modèle</summary>
-    <p id="ct-method"></p>
-    <div class="ct-table">
-      <table><thead><tr><th scope="col">Validation croisée</th><th scope="col">MAE (MAD)</th><th scope="col">RMSE (MAD)</th><th scope="col">MAE à poids égal par famille (MAD)</th></tr></thead><tbody id="ct-scores"></tbody></table>
-    </div>
-    <p id="ct-test"></p>
-    <p class="ct-caption">Le prix public TTC des barèmes Renault et Dacia est relevé dans la colonne qui précède la remise PGR. Pour Porsche, la source affiche le prix client conseillé de base. Les brochures anciennes restent consultables à titre historique. Cet échantillon couvre peu de marques et privilégie certaines gammes. Les modèles sont évalués par famille pour éviter de valider sur une finition proche déjà vue à l’entraînement.</p>
-    <p><a href="https://github.com/zakaria0624477520-source/observatoire-prix-auto/tree/main/app/catalogue">Jeu de données, méthode et scripts</a></p>
-  </details>
 </section>
 <script>
 (() => {
@@ -206,17 +196,6 @@
  const training=data.training;
  $('coverage').textContent=training.counts.references+' références documentées · '+training.counts.sample+
    ' versions dans l’étude 2026 · '+training.counts.brands+' marques modélisées.';
- $('method').textContent=training.selected+' est sélectionné selon la MAE à poids égal par famille, sur cinq plis appliqués aux '+
-   training.counts.dev+' versions de développement. Le modèle livré est ajusté sur cet ensemble.';
- for (const [name,score] of Object.entries(training.scores)) {
-   const row=$('scores').insertRow();
-   for (const value of [name,number.format(score.mae),number.format(score.rmse),number.format(score.mae_family)]) {
-     row.insertCell().textContent=value;
-   }
- }
- $('test').textContent='Sur '+training.test.n+' versions de '+training.test.families+
-   ' familles réservées, la MAE est de '+mad(training.test.mae)+' et la RMSE de '+mad(training.test.rmse)+
-   '. Ces erreurs décrivent cet échantillon. Elles ne constituent pas un intervalle de confiance pour un véhicule.';
  const initial=data.records.findIndex(row=>row.model==='Austral'&&row.version.includes('Techno'));
  renderSearch(initial>=0?String(initial):undefined);
  refreshProfile(chosenRecord()??{});

@@ -28,7 +28,7 @@ def main():
             subprocess.run(args, cwd=directory, check=True)
             previous = directory / output
         model = tmp / "src" / "modelisation"
-        for script in ["interface.py", "build.py"]:
+        for script in ["build.py"]:
             subprocess.run([sys.executable, "-X", "utf8", script, str(previous)],
                            cwd=model, check=True)
         catalogue = tmp / "app" / "catalogue"
