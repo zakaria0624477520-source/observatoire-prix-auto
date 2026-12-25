@@ -158,6 +158,67 @@
   window.addEventListener('popstate',()=>open(location.hash.slice(1),false));
   window.addEventListener('hashchange',()=>open(location.hash.slice(1),false));
 
+
+  const brandLogos = __OBSERVATORY_BRANDS__;
+  const normBrand = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const brandIndex = new Map(Object.entries(brandLogos).map(([name, svg]) => [normBrand(name), {name, svg}]));
+  const brandKeys = [...brandIndex.keys()].sort((a, b) => b.length - a.length);
+  function detectBrand(text) {
+    const clean = normBrand(text);
+    for (const key of brandKeys) {
+      if (clean === key || clean.startsWith(key + ' ') || clean.startsWith(key + '-') || clean.startsWith(key + '·')) {
+        return brandIndex.get(key);
+      }
+    }
+    return null;
+  }
+  function makeBrandBadge(info) {
+    const badge = document.createElement('span');
+    badge.className = 'obs-brand-badge';
+    badge.dataset.brand = info.name;
+    badge.title = info.name;
+    badge.setAttribute('aria-hidden', 'true');
+    badge.innerHTML = info.svg;
+    return badge;
+  }
+  function decorateHeading(el) {
+    if (!el) return;
+    const text = Array.from(el.childNodes).filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim() || el.textContent.trim();
+    const info = detectBrand(text);
+    const current = el.querySelector(':scope > .obs-brand-badge');
+    if (!info) {
+      if (current) current.remove();
+      el.classList.remove('obs-has-brand');
+      return;
+    }
+    if (current && current.dataset.brand === info.name) return;
+    if (current) current.remove();
+    el.prepend(makeBrandBadge(info));
+    el.classList.add('obs-has-brand');
+  }
+  function decorateDealers() {
+    document.querySelectorAll('#dealerList article .dLine').forEach(line => {
+      if (line.querySelector('.obs-brand-badge')) return;
+      const first = line.firstChild;
+      if (!first || first.nodeType !== 3) return;
+      const info = detectBrand(first.textContent);
+      if (!info) return;
+      const wrap = document.createElement('span');
+      wrap.className = 'dLine-brand';
+      wrap.append(makeBrandBadge(info), document.createTextNode(first.textContent));
+      line.replaceChild(wrap, first);
+    });
+  }
+  function watchBrand(el, fn) {
+    if (!el) return;
+    fn();
+    new MutationObserver(fn).observe(el, {childList: true, subtree: true, characterData: true});
+  }
+  decorateHeading(choose('obs-example-title'));
+  watchBrand(choose('intlTitle'), () => decorateHeading(choose('intlTitle')));
+  watchBrand(choose('ct-reference'), () => decorateHeading(choose('ct-reference')?.firstElementChild));
+  watchBrand(choose('dealerList'), decorateDealers);
+
   document.documentElement.classList.add('obs-dashboard');
   open(location.hash.slice(1),false,false);
 })();
